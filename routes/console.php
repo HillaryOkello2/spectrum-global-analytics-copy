@@ -25,6 +25,12 @@ Schedule::command(
 // Monthly/Quarterly due-ness per Topic; the job fans out to the llm queue.
 Schedule::job(new DispatchDueTopicsJob)->dailyAt('00:05');
 
+// A long-form document is ten to forty model calls over hours. A worker
+// killed mid-stage leaves a row that looks exactly like work in progress, so
+// nothing else notices; without this a book sits 80% written, and paid for,
+// for ever. Finished stages are never re-run.
+Schedule::command('longform:resume')->everyTenMinutes()->withoutOverlapping();
+
 // Monthly billing terms: lapse overdue subscriptions (confirmed monthly billing).
 Schedule::command('subscriptions:expire')->dailyAt('00:30');
 

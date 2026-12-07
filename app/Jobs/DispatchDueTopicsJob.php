@@ -154,6 +154,18 @@ class DispatchDueTopicsJob implements ShouldQueue
             return 0;
         }
 
+        if ($this->spentToday() >= (float) config('longform.daily_budget_usd')) {
+            // The fleet cap. A document already running finishes — abandoning
+            // a part-written book wastes everything already paid for — but
+            // nothing new starts until tomorrow.
+            Log::warning('Long-form starts paused: the daily budget is spent.', [
+                'spent' => $this->spentToday(),
+                'budget' => config('longform.daily_budget_usd'),
+            ]);
+
+            return 0;
+        }
+
         $topics = Topic::query()
             ->active()
             ->where('source', Topic::SOURCE_MANUAL)
@@ -172,5 +184,21 @@ class DispatchDueTopicsJob implements ShouldQueue
         }
 
         return $topics->count();
+    }
+
+    /**
+     * What long-form generation has cost since midnight.
+     *
+     * Counted from the tasks themselves rather than the call log, because a
+     * task knows its own total the moment a stage finishes, and the cap has
+     * to act before the next document starts rather than after the day's
+     * logs are summed.
+     */
+    private function spentToday(): float
+    {
+        return (float) GenerationTask::query()
+            ->whereDate('queued_at', today())
+            ->whereHas('topic.component', fn ($query) => $query->longForm())
+            ->sum('cost_usd');
     }
 }

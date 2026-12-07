@@ -46,7 +46,16 @@ class DiagnoseGenerationCommand extends Command
             'cost_usd', 'cost_limit_usd', 'prompt_version', 'information_cutoff',
         ],
         'qa_reviews' => ['round', 'verdict', 'report', 'failed_sections', 'rerun_instructions'],
-        'llm_call_logs' => ['context', 'success', 'latency_ms', 'is_probe'],
+        'llm_call_logs' => [
+            'context', 'success', 'latency_ms', 'is_probe',
+            'input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens',
+            'searches', 'cost_usd', 'stop_reason', 'generation_stage_id',
+        ],
+        'generation_stages' => [
+            'key', 'sequence', 'status', 'prompt_snapshot', 'output', 'final_output',
+            'ledger', 'audit_report', 'usage', 'attempts', 'auto_approved_at', 'check_results',
+        ],
+        'audit_fixes' => ['generation_stage_id', 'target_stage_id', 'target', 'find', 'replace', 'status', 'skip_reason', 'priority'],
         'components' => [
             'qa_prompt_template', 'queue_name', 'is_virtual',
             'workflow', 'prompt_version', 'default_variables', 'quality_rules',

@@ -18,6 +18,11 @@ class LlmProviderSeeder extends Seeder
     {
         $providers = [
             ['name' => 'Claude Sonnet 5', 'vendor' => 'Anthropic', 'driver' => 'anthropic', 'model_id' => 'claude-sonnet-5'],
+            // A second Anthropic row, for the six long-form products. The
+            // Daily Brief shares the row above with nothing else now, and
+            // pointing one row at two models would move a product the
+            // client did not ask to move.
+            ['name' => 'Claude Opus 5.5 (long-form)', 'vendor' => 'Anthropic', 'driver' => 'anthropic', 'model_id' => 'claude-opus-5-5'],
             // 3.6 rather than 3.7: on this key 3.7-flash answered every full
             // document with 503 "high demand" (2026-09-10) while 3.6 wrote one
             // in 45s — and only 3.6 lets thinking be switched fully off.
@@ -31,7 +36,9 @@ class LlmProviderSeeder extends Seeder
         ];
 
         foreach ($providers as $provider) {
-            LlmProvider::updateOrCreate(['driver' => $provider['driver']], $provider);
+            // Keyed on the model, not the driver: two rows share the
+            // anthropic driver and keying on it would collapse them.
+            LlmProvider::updateOrCreate(['model_id' => $provider['model_id']], $provider);
         }
     }
 }

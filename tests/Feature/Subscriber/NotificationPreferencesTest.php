@@ -12,6 +12,7 @@ use App\Models\SubscriptionTier;
 use App\Models\TierAllocation;
 use App\Models\User;
 use App\Notifications\NewArticlePublished;
+use App\Services\Notifications\NewArticleNotifier;
 use App\Services\Notifications\NotificationPreferences;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
@@ -77,7 +78,7 @@ it('emails each-mode subscribers once when a product is first published', functi
         'abstract' => 'A short preview.',
     ]);
 
-    (new NotifySubscribersOfNewArticleJob($product))->handle(app(\App\Services\Notifications\NewArticleNotifier::class));
+    (new NotifySubscribersOfNewArticleJob($product))->handle(app(NewArticleNotifier::class));
 
     Notification::assertSentTo($user, NewArticlePublished::class);
 
@@ -96,7 +97,7 @@ it('queues daily digests instead of sending immediately', function (): void {
         'abstract' => 'Digest me.',
     ]);
 
-    (new NotifySubscribersOfNewArticleJob($product))->handle(app(\App\Services\Notifications\NewArticleNotifier::class));
+    (new NotifySubscribersOfNewArticleJob($product))->handle(app(NewArticleNotifier::class));
 
     Notification::assertNotSentTo($user, NewArticlePublished::class);
     expect(ArticleDigestQueue::where('user_id', $user->id)->where('product_id', $product->id)->exists())->toBeTrue();

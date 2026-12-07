@@ -62,13 +62,17 @@ it('falls back to the component QA prompt when the topic has none', function ():
     expect(renderer()->renderQaPrompt($topic))->toBe('The vetting protocol.');
 });
 
-it('renders every seeded client prompt without an unresolved slot', function (): void {
+it('renders every seeded legacy prompt without an unresolved slot', function (): void {
     // The real guard on the prompt pack: if a PDF declares a placeholder the
     // seeder did not list in `variables`, this is where it surfaces.
     $this->seed(LlmProviderSeeder::class);
     $this->seed(ComponentSeeder::class);
 
-    Component::all()->each(function (Component $component): void {
+    // Legacy components only. The six long-form prompts use {{SLOT}} and are
+    // full of bracketed markers the model is told to write — [UNVERIFIED],
+    // [VERIFY] — which this renderer would read as unfilled slots and throw
+    // on. They have their own renderer and their own test.
+    Component::legacyWorkflow()->get()->each(function (Component $component): void {
         $topic = Topic::factory()->for($component)->auto(
             array_fill_keys($component->variables, 'placeholder value'),
         )->create();

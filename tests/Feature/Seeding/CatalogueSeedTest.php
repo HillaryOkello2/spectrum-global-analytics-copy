@@ -30,11 +30,13 @@ it('seeds Abstract Papers as a virtual component that generates nothing', functi
 });
 
 it('gives every component a prompt, a topic prompt and the vetting protocol', function (): void {
-    // The nine that write. Abstract Papers has no prompt by design.
-    Component::generating()->get()->each(function (Component $component): void {
+    // The three recurring products. Abstract Papers has no prompt by design,
+    // and the six long-form products are audited against QC-LONGFORM.txt
+    // instead — see LongFormPromptPackTest.
+    Component::generating()->legacyWorkflow()->get()->each(function (Component $component): void {
         expect($component->prompt_template)->not->toBeEmpty()
             ->and($component->topic_prompt)->not->toBeEmpty()
-            // The client's SGA-QCP-v2 audit protocol, seeded for all nine.
+            // The client's SGA-QCP-v2 audit protocol.
             ->and($component->qa_prompt_template)->toContain('QUALITY CONTROL')
             ->and($component->variables)->not->toBeEmpty()
             ->and($component->canCommissionTopics())->toBeTrue();

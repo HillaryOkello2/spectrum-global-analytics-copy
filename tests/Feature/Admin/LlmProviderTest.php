@@ -20,10 +20,16 @@ it('returns the component-to-LLM assignment map for admins', function (): void {
     $response = $this->actingAs(adminUser())
         ->getJson(route('api.admin.llm-providers.index'))
         ->assertOk()
-        ->assertJsonCount(6, 'data')
+        // Seven: the six vendors, plus a second Anthropic row for the
+        // long-form products. They run on a different model from the Daily
+        // Brief, and one row cannot hold two models.
+        ->assertJsonCount(7, 'data')
         ->assertJsonStructure([
+            // `components` is listed without a shape: a provider with none
+            // assigned — GPT-4o, and whichever row sorts first — is a valid
+            // row, and the mapping below is the real assertion.
             'data' => [
-                ['publicId', 'name', 'vendor', 'modelId', 'isActive', 'components' => [['publicId', 'name', 'code']]],
+                ['publicId', 'name', 'vendor', 'modelId', 'isActive', 'components'],
             ],
         ]);
 

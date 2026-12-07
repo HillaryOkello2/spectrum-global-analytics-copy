@@ -78,6 +78,15 @@ class GenerationTask extends Model
      * Every QA audit this task has had, oldest first — the first draft's, then
      * one per revision round.
      */
+    /**
+     * The steps a long-form document is written in. Empty for the three
+     * recurring products, which are still written in one call.
+     */
+    public function stages(): HasMany
+    {
+        return $this->hasMany(GenerationStage::class)->orderBy('id');
+    }
+
     public function qaReviews(): HasMany
     {
         return $this->hasMany(QaReview::class)->orderBy('round');

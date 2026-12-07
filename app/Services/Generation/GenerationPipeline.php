@@ -9,6 +9,7 @@ use App\Enums\TaskStatus;
 use App\Exceptions\Domain\InvalidTaskTransitionException;
 use App\Exceptions\Domain\ProductNotProofreadException;
 use App\Jobs\GenerateProductJob;
+use App\Jobs\RunGenerationStageJob;
 use App\Models\GenerationTask;
 use App\Models\Product;
 use App\Models\QaReview;
@@ -60,9 +61,63 @@ class GenerationPipeline
 
         $topic->update(['last_generated_at' => now()]);
 
+        // A long-form document is written in stages, each its own job, so a
+        // daily brief can run between two book chapters and a killed worker
+        // loses one stage rather than the whole book.
+        if ($topic->component->isLongForm()) {
+            $first = app(StagePlanner::class)->plan($task)->first();
+
+            if ($first !== null) {
+                RunGenerationStageJob::dispatch($first);
+
+                return $task;
+            }
+        }
+
         GenerateProductJob::dispatch($task);
 
         return $task;
+    }
+
+    /**
+     * A long-form document is finished: store it and put it on the board.
+     *
+     * The status path is the existing one, deliberately. The portal already
+     * shows these states and the client asked for no frontend change, so a
+     * book moves `generating → qa_running → awaiting_proofreading` exactly as
+     * a daily brief does — the stages are an implementation detail that never
+     * reaches the API.
+     *
+     * The abstract is taken from the document when the prompt produced one.
+     * These prompts write a public abstract on purpose; the extractor that
+     * serves the recurring products looks for an "Executive Summary" heading
+     * that four of the six do not have, and falls back to the first prose it
+     * finds — which, on these documents, is the cover block.
+     */
+    public function completeLongForm(
+        GenerationTask $task,
+        string $body,
+        ?string $abstract = null,
+        ?string $report = null,
+    ): void {
+        DB::transaction(function () use ($task, $body, $abstract, $report): void {
+            $task->product?->update([
+                'body' => $body,
+                'status' => ProductStatus::AwaitingProofreading,
+                'abstract' => $abstract ?? $task->product->abstract ?? $this->abstracts->extract($body),
+            ]);
+
+            if ($task->status === TaskStatus::Generating) {
+                $this->transition($task, TaskStatus::QaRunning);
+            }
+
+            $this->transition($task, TaskStatus::AwaitingProofreading, [
+                'completed_at' => now(),
+                // What a script already knows is wrong with the document, in
+                // the field the proofreading screen already reads.
+                ...($report === null ? [] : ['qa_result' => $report]),
+            ]);
+        });
     }
 
     /**
@@ -430,7 +485,15 @@ class GenerationPipeline
                 // Null would leave the product approved but permanently unable
                 // to release, since the FIFO queue skips products without one.
                 // Keep whatever is already there rather than clear it.
-                'abstract' => $this->abstracts->extract($body) ?? $task->product->abstract,
+                //
+                // A long-form document keeps the abstract it already has. Its
+                // prompt writes one on purpose, and the extractor — which
+                // looks for an "Executive Summary" heading that four of the
+                // six products do not have — would replace it with the first
+                // prose it finds, which on these documents is the cover block.
+                'abstract' => $task->topic?->component?->isLongForm() && filled($task->product->abstract)
+                    ? $task->product->abstract
+                    : ($this->abstracts->extract($body) ?? $task->product->abstract),
                 'status' => $redacting ? ProductStatus::AwaitingRedaction : ProductStatus::Approved,
                 // Stamped here when there is no redaction step to stamp it, and
                 // it is what the FIFO release queue orders by.

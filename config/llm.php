@@ -186,4 +186,117 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Long-form generation
+    |--------------------------------------------------------------------------
+    |
+    | The six client products are written by a different kind of call from the
+    | one the drivers above make: minutes long, streamed, with the model doing
+    | its own web research, and billed by the token at a scale where a single
+    | document costs more than a month of the others put together.
+    |
+    | Deliberately separate from `drivers.anthropic`. The Daily Brief and the
+    | Research Paper share that row today, and nothing here may change what the
+    | recurring products send.
+    |
+    */
+
+    'longform' => [
+
+        // Opus 5.5. Named in full: an id with a date suffix is not a model.
+        'model' => env('LONGFORM_MODEL', 'claude-opus-5-5'),
+
+        /*
+         * Streaming is not optional at this size. The SDK requires it above
+         * roughly 16k output tokens, because a non-streamed request of this
+         * length outlives the HTTP timeout and is lost after it has been paid
+         * for. One audit part in the client's test run returned 47.6k tokens.
+         */
+        'max_tokens' => (int) env('LONGFORM_MAX_TOKENS', 64000),
+
+        /*
+         * How hard the model works. On this model it is the only control:
+         * `thinking` is rejected outright — both `disabled` and a token budget
+         * return HTTP 400 at every effort level — so nothing here may send it.
+         *
+         * The model's own default is `medium`, one step below what this work
+         * wants, so it is always set explicitly. Measure before raising it:
+         * effort buys quality on hard problems and spends tokens on easy ones.
+         */
+        'effort' => env('LONGFORM_EFFORT', 'high'),
+
+        /*
+         * The research tools. Dated tool types, like model ids: an older pair
+         * is a different tool with different behaviour, and the API rejects a
+         * version the model does not know.
+         *
+         * Web fetch only opens a URL already present in the conversation, so
+         * it is useful only after a search has put one there. That is the
+         * intended shape and not a limitation to work around.
+         *
+         * `max_uses` is a per-request ceiling. Whether it resets after the
+         * server pauses a turn is not something we can see from here, so the
+         * runner counts uses across the whole stage as well.
+         */
+        'tools' => [
+            'enabled' => (bool) env('LONGFORM_TOOLS_ENABLED', true),
+            'search_type' => env('LONGFORM_SEARCH_TOOL', 'web_search_20260318'),
+            'fetch_type' => env('LONGFORM_FETCH_TOOL', 'web_fetch_20260318'),
+            'max_searches' => (int) env('LONGFORM_MAX_SEARCHES', 40),
+            'max_fetches' => (int) env('LONGFORM_MAX_FETCHES', 60),
+        ],
+
+        /*
+         * A book sends the same prompt, blueprint and ledgers at the head of
+         * every chapter request. Cached, that prefix costs a tenth of its read
+         * price; uncached it is bought again fourteen times. The hour-long TTL
+         * covers a book written back to back.
+         */
+        'cache_ttl' => env('LONGFORM_CACHE_TTL', '1h'),
+
+        /*
+         * Ceilings on the two loops the model can put us in.
+         *
+         * `pause_turn` is normal — the server pauses a turn after about ten
+         * internal tool rounds and expects the conversation resent unchanged.
+         * `CONTINUE` is the prompts' own convention for a reply that ran out
+         * of room. Both are legitimate; neither may run forever.
+         */
+        'max_pauses' => (int) env('LONGFORM_MAX_PAUSES', 12),
+        'max_continues' => (int) env('LONGFORM_MAX_CONTINUES', 6),
+
+        /*
+         * Segments shorter than this, written between tool calls, are the
+         * model talking to itself about its research rather than writing the
+         * document. Measured in words.
+         */
+        'min_segment_words' => (int) env('LONGFORM_MIN_SEGMENT_WORDS', 150),
+
+        /*
+         * How long one stage may take, end to end. The client's longest
+         * measured stage was 560 seconds through a different client; the queue
+         * job's own timeout must sit above this, and the queue's retry_after
+         * above that.
+         */
+        'timeout' => (int) env('LONGFORM_TIMEOUT', 1800),
+
+        /*
+         * List prices per million tokens, and per thousand searches. Kept in
+         * config because they change without warning and a wrong number here
+         * silently misreports every spend guard. Confirm against Anthropic's
+         * pricing page before trusting a total.
+         *
+         * Cache writes at the hour-long TTL cost twice the input rate; cache
+         * reads a twentieth of it.
+         */
+        'pricing' => [
+            'input_per_mtok' => (float) env('LONGFORM_PRICE_INPUT', 4.00),
+            'output_per_mtok' => (float) env('LONGFORM_PRICE_OUTPUT', 20.00),
+            'cache_read_per_mtok' => (float) env('LONGFORM_PRICE_CACHE_READ', 0.20),
+            'cache_write_per_mtok' => (float) env('LONGFORM_PRICE_CACHE_WRITE', 8.00),
+            'search_per_thousand' => (float) env('LONGFORM_PRICE_SEARCH', 10.00),
+        ],
+    ],
+
 ];

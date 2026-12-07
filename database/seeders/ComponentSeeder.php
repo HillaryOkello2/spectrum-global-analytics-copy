@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Component;
 use App\Models\LlmProvider;
+use App\Services\Generation\LongFormPromptPack;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Schema;
 
@@ -193,7 +194,14 @@ class ComponentSeeder extends Seeder
 
     public function run(): void
     {
-        $providerIds = LlmProvider::pluck('id', 'driver')->all();
+        // Oldest row per driver. Two rows share the anthropic driver now —
+        // Sonnet for the Daily Brief, Opus for the six long-form products —
+        // and a plain pluck would let whichever was inserted last claim the
+        // driver and quietly move the Daily Brief onto the wrong model.
+        $providerIds = LlmProvider::orderBy('id')->get(['id', 'driver'])
+            ->reverse()
+            ->pluck('id', 'driver')
+            ->all();
 
         // QC.txt is the client's SGA-QCP-v2, edited so that it audits the
         // document the generation prompts actually specify. As supplied it was
@@ -231,6 +239,24 @@ class ComponentSeeder extends Seeder
             // migration can call seedAbstractPapers before that column exists.
             if (Schema::hasColumn('components', 'color')) {
                 $attrs['color'] = self::COLOURS[$component['code']] ?? null;
+            }
+
+            // The six long-form products take their v2 prompt, variables and
+            // quality rules from the pack instead of the arrays above. A
+            // fresh install must end up where the production data migration
+            // puts an existing one, or a developer's machine and the live
+            // site generate different documents from the same code.
+            if (Schema::hasColumn('components', 'workflow')
+                && ($pack = LongFormPromptPack::attributesFor($component['code'])) !== null) {
+                $attrs = [...$attrs, ...$pack];
+
+                // These six are specified on Claude Opus 5.5, which has its
+                // own provider row so the Daily Brief is not moved with them.
+                $longFormProvider = LlmProvider::where('model_id', config('llm.longform.model'))->value('id');
+
+                if ($longFormProvider !== null) {
+                    $attrs['assigned_llm_provider_id'] = $longFormProvider;
+                }
             }
 
             Component::updateOrCreate(['code' => $component['code']], $attrs);

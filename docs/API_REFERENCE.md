@@ -55,6 +55,33 @@ All additive for the portal. Full shapes below.
 
 ---
 
+## Nothing changed for you — 2026-12-07 (long-form generation)
+
+Six products — Essay, Book, Research Paper, Close-Circuit Brief, White Paper
+and Crisis Simulation — are now written in stages by a researching model and
+corrected by an audit pass instead of a full rewrite.
+
+**No API change at all.** No new statuses, no new endpoints, no new or
+renamed fields, no change to any payload. The stages are internal: a book
+shows as `generating`, its audit as `qa_running`, its corrections as
+`revising`, and then `awaiting_proofreading`, exactly as a Daily Brief does.
+The document still arrives as one Markdown string in `body`.
+
+Two things worth knowing anyway:
+
+| What | Why it matters to you |
+|---|---|
+| These documents are long — a book is about 165 pages, roughly 590 KB of Markdown | `body` is much larger than before. Building a PDF in the browser took ~234 seconds and ~1.5 GB in our test, so the download button may struggle on phones. Tell us if this starts to matter and we will build book PDFs server-side |
+| `qaResult` now carries a plain-language list for the proofreader | Failed checks, corrections that could not be applied, unresolved `[UNVERIFIED]` markers. Same field, same type — just more useful to show |
+
+Document formatting is normalised before storage so the existing parser and
+PDF component keep working: no duplicate cover title, no numbered section
+headings, no raw Markdown links, no `# Front Matter` headings.
+
+Backend detail is in `docs/LONGFORM_GENERATION.md`.
+
+---
+
 ## Added — 2026-10-22 (Abstract Papers, downgrades, welcome mail)
 
 All additive — no endpoint changed shape, nothing was removed.

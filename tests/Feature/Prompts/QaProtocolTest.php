@@ -13,7 +13,12 @@ it('audits the Daily Brief against its own protocol and everything else against 
 
     expect(Component::where('code', 'DB')->value('qa_prompt_template'))->toBe($daily);
 
-    Component::generating()->where('code', '!=', 'DB')->get()->each(
+    // Legacy components only. The six long-form products are audited against
+    // QC-LONGFORM.txt instead: the shared protocol requires a PART I / PART II
+    // shape they do not have, rejects the calibrated language they are
+    // required to use, and states that facts cannot be checked — which is the
+    // opposite of an auditor that searches the web.
+    Component::generating()->legacyWorkflow()->where('code', '!=', 'DB')->get()->each(
         fn (Component $component) => expect($component->qa_prompt_template)->toBe($shared),
     );
 });
@@ -88,7 +93,18 @@ it('assigns every component to its chosen model', function (): void {
         ->toEqualCanonicalizing(array_column(ComponentSeeder::COMPONENTS, 'code'));
 
     foreach (ComponentSeeder::PROVIDERS as $code => $driver) {
-        expect(Component::where('code', $code)->first()->assignedLlmProvider->driver)->toBe($driver);
+        $component = Component::where('code', $code)->first();
+
+        // The six long-form products were all moved to Claude Opus 5.5 on
+        // the client's instruction, so PROVIDERS no longer describes them.
+        // It still describes the three that did not move.
+        $expected = $component->isLongForm() ? 'anthropic' : $driver;
+
+        expect($component->assignedLlmProvider->driver)->toBe($expected);
+
+        if ($component->isLongForm()) {
+            expect($component->assignedLlmProvider->model_id)->toBe('claude-opus-5-5');
+        }
     }
 
     // GPT-4o wrote short, generic, badly structured documents for both of its
