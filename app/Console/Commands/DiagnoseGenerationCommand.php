@@ -41,10 +41,16 @@ class DiagnoseGenerationCommand extends Command
      * @var array<string, array<int, string>>
      */
     public const REQUIRED_COLUMNS = [
-        'generation_tasks' => ['qa_result', 'qa_verdict', 'qa_round', 'last_error', 'attempts'],
+        'generation_tasks' => [
+            'qa_result', 'qa_verdict', 'qa_round', 'last_error', 'attempts',
+            'cost_usd', 'cost_limit_usd', 'prompt_version', 'information_cutoff',
+        ],
         'qa_reviews' => ['round', 'verdict', 'report', 'failed_sections', 'rerun_instructions'],
         'llm_call_logs' => ['context', 'success', 'latency_ms', 'is_probe'],
-        'components' => ['qa_prompt_template', 'queue_name', 'is_virtual'],
+        'components' => [
+            'qa_prompt_template', 'queue_name', 'is_virtual',
+            'workflow', 'prompt_version', 'default_variables', 'quality_rules',
+        ],
         'products' => ['abstract', 'redacted_body', 'redaction_approved'],
         'subscriptions' => ['pending_tier_id', 'last_reminder_days'],
     ];

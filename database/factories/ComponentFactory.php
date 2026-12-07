@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\Frequency;
+use App\Enums\Workflow;
 use App\Models\Component;
 use App\Models\LlmProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -51,6 +52,22 @@ class ComponentFactory extends Factory
             'prompt_template' => 'Title: [DOCUMENT_TITLE]. Byline: [BYLINE]. Subject: [PRIMARY_TOPIC]. '
                 .'Reference: [DOCUMENT_REF], dated [DATE].',
             'title_template' => '[DOCUMENT_TITLE] — [DATE]',
+        ]);
+    }
+
+    /**
+     * One of the client's six long-form products.
+     *
+     * A stored cadence is included on purpose: these components carry one in
+     * production (the portal shows a frequency for every topic) and the whole
+     * point of the scheduler guard is that it is ignored for them.
+     */
+    public function longForm(Workflow $workflow = Workflow::Single): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'workflow' => $workflow,
+            'generation_frequency' => null,
+            'queue_name' => 'llm-'.strtolower((string) ($attributes['code'] ?? 'lf')),
         ]);
     }
 

@@ -49,6 +49,13 @@ class GenerationPipeline
             'llm_provider_id' => $topic->component->assigned_llm_provider_id,
             'status' => TaskStatus::Queued,
             'queued_at' => now(),
+            // Copied, not looked up later: raising a ceiling in config must not
+            // retroactively lift it on a document already being written.
+            'cost_limit_usd' => $topic->component->costLimitUsd(),
+            'prompt_version' => $topic->component->prompt_version,
+            // Fixed for the life of the task. A book written over several hours
+            // must not shift its idea of "today" between chapter 1 and 14.
+            'information_cutoff' => now()->toDateString(),
         ]);
 
         $topic->update(['last_generated_at' => now()]);

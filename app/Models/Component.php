@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Frequency;
 use App\Enums\ProductStatus;
+use App\Enums\Workflow;
 use App\Traits\HasPublicId;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -24,17 +25,31 @@ class Component extends Model
         'batch',
         'is_transactional',
         'is_virtual',
+        'workflow',
         'sort_order',
         'color',
         'prompt_template',
+        'prompt_version',
         'topic_prompt',
         'qa_prompt_template',
         'variables',
         'fixed_variables',
+        'default_variables',
+        'quality_rules',
         'title_template',
         'generation_frequency',
         'queue_name',
     ];
+
+    /*
+     * There is deliberately no `$attributes` default for `workflow`.
+     *
+     * An earlier data migration seeds the Abstract Papers component through
+     * this model, and it runs before the workflow column exists. A model-level
+     * default puts the column in that INSERT and breaks a fresh build of the
+     * schema. The column's own default carries the value instead, and
+     * `workflow()` below answers for a row that predates it.
+     */
 
     protected function casts(): array
     {
@@ -44,8 +59,59 @@ class Component extends Model
             'is_virtual' => 'boolean',
             'variables' => 'array',
             'fixed_variables' => 'array',
+            'default_variables' => 'array',
+            'quality_rules' => 'array',
             'generation_frequency' => Frequency::class,
+            'workflow' => Workflow::class,
         ];
+    }
+
+    /**
+     * Whether this component's documents go through the staged pipeline.
+     *
+     * Every behaviour that differs between the client's six long-form products
+     * and the three recurring ones turns on this, rather than on a list of
+     * codes: a component's workflow is data, and the client may move one.
+     *
+     * A row written before the column existed, and a model built in memory
+     * and not yet saved, both read as legacy — which is what they do. The
+     * fallback is written here rather than as a `workflow()` method, because
+     * Eloquent reads a method of an attribute's own name as a relationship
+     * the moment that attribute is absent, which is exactly this case.
+     */
+    public function isLongForm(): bool
+    {
+        return ($this->workflow ?? Workflow::Legacy)->isLongForm();
+    }
+
+    /**
+     * Components on the staged pipeline.
+     */
+    public function scopeLongForm(Builder $query): Builder
+    {
+        return $query->where('workflow', '!=', Workflow::Legacy->value);
+    }
+
+    /**
+     * Components on the one-shot pipeline — the Daily Brief, Weekly Highlights
+     * and Monthly Focus, whose prompts and flow are not changing.
+     */
+    public function scopeLegacyWorkflow(Builder $query): Builder
+    {
+        return $query->where('workflow', Workflow::Legacy->value);
+    }
+
+    /**
+     * The most this component's documents may cost before the task stops.
+     *
+     * Read from config rather than the row, so a ceiling can be raised without
+     * a database change during a pilot. The task copies the figure when it is
+     * created; raising it later does not lift the ceiling on work in flight.
+     */
+    public function costLimitUsd(): float
+    {
+        return (float) (config('longform.cost_limits_usd')[$this->code]
+            ?? config('longform.default_cost_limit_usd'));
     }
 
     /**

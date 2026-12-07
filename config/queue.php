@@ -65,7 +65,23 @@ return [
             'connection' => env('DB_QUEUE_CONNECTION'),
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
             'queue' => env('DB_QUEUE', 'default'),
-            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 90),
+            /*
+             * Must exceed the longest job timeout on this connection, or the
+             * queue hands a job that is still running to a second worker and
+             * the work is done — and paid for — twice.
+             *
+             * Laravel's 90 is written for jobs measured in seconds. A
+             * generation job's timeout is LLM_TIMEOUT + 120, already 720 at
+             * the default, and long-form stages are specified at 1,800. At 90
+             * every single generation was eligible for a second worker after a
+             * minute and a half; the only thing hiding it was there being one
+             * scheduled worker with withoutOverlapping. Run a worker by hand
+             * alongside it — to clear a backlog, say — and the protection is
+             * gone.
+             *
+             * Raise this whenever a job timeout goes up, and keep the margin.
+             */
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 2400),
             'after_commit' => false,
         ],
 

@@ -2,7 +2,9 @@
 
 namespace App\Jobs;
 
+use App\Enums\TaskStatus;
 use App\Models\Component;
+use App\Models\GenerationTask;
 use App\Models\Topic;
 use App\Services\Generation\GenerationPipeline;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -10,13 +12,14 @@ use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Scheduler tick (§16.2), in two passes.
+ * Scheduler tick (§16.2), in three passes.
  *
  * 1. Recurring components (daily brief, weekly highlights, monthly focus) get
  *    this edition's topic commissioned from their static topic_prompt — the
  *    unattended path.
- * 2. Existing active topics due per their own frequency are queued for
+ * 2. Existing active legacy topics due per their own frequency are queued for
  *    generation, which is how hand-filed long-form topics have always worked.
+ * 3. Long-form topics are started **once each**, oldest first, a few per tick.
  *
  * The tick runs daily; a weekly or monthly component simply isn't due most days.
  */
@@ -24,14 +27,30 @@ class DispatchDueTopicsJob implements ShouldQueue
 {
     use Queueable;
 
+    /**
+     * Statuses that mean a long-form document is still being written and is
+     * still spending money. A task past these has finished with the model,
+     * whatever a human still has to do with it.
+     *
+     * @var array<int, TaskStatus>
+     */
+    private const IN_FLIGHT = [
+        TaskStatus::Queued,
+        TaskStatus::Generating,
+        TaskStatus::QaRunning,
+        TaskStatus::Revising,
+    ];
+
     public function handle(GenerationPipeline $pipeline): void
     {
         $commissioned = $this->commissionRecurringTopics();
         $dispatched = $this->dispatchDueTopics($pipeline);
+        $started = $this->startLongFormTopics($pipeline);
 
         Log::info('Scheduled generation run completed.', [
             'topics_commissioned' => $commissioned,
             'topics_dispatched' => $dispatched,
+            'longform_started' => $started,
         ]);
     }
 
@@ -45,6 +64,7 @@ class DispatchDueTopicsJob implements ShouldQueue
         $commissioned = 0;
 
         Component::query()
+            ->legacyWorkflow()
             ->whereNotNull('generation_frequency')
             ->whereNotNull('topic_prompt')
             ->whereNotNull('prompt_template')
@@ -81,6 +101,9 @@ class DispatchDueTopicsJob implements ShouldQueue
             // the first pass; leaving it in scope here would re-generate every
             // previous edition on the next tick.
             ->where('source', Topic::SOURCE_MANUAL)
+            // Long-form topics are started by the pass below, which counts them
+            // rather than asking whether they are due.
+            ->whereHas('component', fn ($query) => $query->legacyWorkflow())
             ->with('component')
             ->chunkById(100, function ($topics) use ($pipeline, &$dispatched): void {
                 foreach ($topics as $topic) {
@@ -92,5 +115,62 @@ class DispatchDueTopicsJob implements ShouldQueue
             });
 
         return $dispatched;
+    }
+
+    /**
+     * Start long-form topics that have never been started.
+     *
+     * Frequency does not apply here, and must not: a book is written once, not
+     * every month. `Frequency::isDue(null)` returns true and the stored cadence
+     * defaults to monthly, so running these through the pass above would start
+     * every filed topic at the next tick and start it again a month later. At
+     * the client's measured cost that is about $4,300 a month for a hundred
+     * book topics, charged again every month, for as long as the topics stay
+     * active.
+     *
+     * So the test is history, not cadence: a topic is started only if nothing
+     * has ever been generated from it. `last_generated_at` is checked as well
+     * as the task rows, because it is stamped at queue time and survives a task
+     * being deleted.
+     *
+     * Two further brakes. Only a few topics start per tick, so one tick cannot
+     * commit the whole budget; and no more than `max_concurrent` long-form
+     * documents are unfinished at once, because a book holds a queue worker for
+     * roughly a hundred minutes and several at once starve the Daily Brief.
+     */
+    private function startLongFormTopics(GenerationPipeline $pipeline): int
+    {
+        $inFlight = GenerationTask::query()
+            ->whereIn('status', self::IN_FLIGHT)
+            ->whereHas('topic.component', fn ($query) => $query->longForm())
+            ->count();
+
+        $capacity = min(
+            (int) config('longform.max_concurrent') - $inFlight,
+            (int) config('longform.max_starts_per_run'),
+        );
+
+        if ($capacity < 1) {
+            return 0;
+        }
+
+        $topics = Topic::query()
+            ->active()
+            ->where('source', Topic::SOURCE_MANUAL)
+            ->whereNull('last_generated_at')
+            ->whereDoesntHave('generationTasks')
+            ->whereHas('component', fn ($query) => $query->longForm())
+            ->with('component')
+            // Oldest first, so a queue of a hundred filed topics is worked
+            // through in the order staff filed them.
+            ->orderBy('id')
+            ->limit($capacity)
+            ->get();
+
+        foreach ($topics as $topic) {
+            $pipeline->queueTopic($topic);
+        }
+
+        return $topics->count();
     }
 }

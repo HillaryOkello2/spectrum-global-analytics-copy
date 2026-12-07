@@ -21,6 +21,10 @@ class GenerationTask extends Model
         'llm_provider_id',
         'status',
         'attempts',
+        'cost_usd',
+        'cost_limit_usd',
+        'prompt_version',
+        'information_cutoff',
         'last_error',
         'qa_result',
         'qa_verdict',
@@ -42,6 +46,11 @@ class GenerationTask extends Model
             'qa_verdict' => QaVerdict::class,
             'attempts' => 'integer',
             'qa_round' => 'integer',
+            // Cast to string, not float: these are money, and a task that has
+            // spent 59.9988 of its 60 must not round its way past the ceiling.
+            'cost_usd' => 'decimal:4',
+            'cost_limit_usd' => 'decimal:4',
+            'information_cutoff' => 'date',
             'proofread_at' => 'datetime',
             'redacted_at' => 'datetime',
             'queued_at' => 'datetime',

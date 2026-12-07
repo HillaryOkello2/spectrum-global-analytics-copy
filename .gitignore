@@ -31,3 +31,12 @@ ANALYTICS_PORTAL_BACKEND_REQUIREMENTS.md
 docs/LLM_HEALTH_BACKEND_REQUIREMENTS.md
 spectrum-logo-full.png
 docs/backend-requirements-3.md
+/database/seeders/prompts-word
+
+# trail / graft: the code map and agent wiring are per-machine here.
+/graft
+/.trail
+/.claude
+
+# Client material: confidential, same as the other requirement docs above.
+docs/backend-longform-generation.md
