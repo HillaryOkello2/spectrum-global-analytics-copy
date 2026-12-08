@@ -41,11 +41,29 @@ class DispatchDueTopicsJob implements ShouldQueue
         TaskStatus::Revising,
     ];
 
+    /**
+     * @param  bool  $longFormOnly  Run only the third pass.
+     *
+     * The first two passes are an edition's worth of work and belong to the
+     * daily tick: commissioning a daily brief twice would publish it twice.
+     * The third starts one filed topic and is a no-op while a document is
+     * already running, so it is safe to ask far more often — which is what
+     * makes the queue of filed topics work through itself rather than one a
+     * day.
+     */
+    public function __construct(public bool $longFormOnly = false) {}
+
     public function handle(GenerationPipeline $pipeline): void
     {
-        $commissioned = $this->commissionRecurringTopics();
-        $dispatched = $this->dispatchDueTopics($pipeline);
+        $commissioned = $this->longFormOnly ? 0 : $this->commissionRecurringTopics();
+        $dispatched = $this->longFormOnly ? 0 : $this->dispatchDueTopics($pipeline);
         $started = $this->startLongFormTopics($pipeline);
+
+        if ($this->longFormOnly && $started === 0) {
+            // The common case, every quarter hour: something is already
+            // running. Not worth a line in the log.
+            return;
+        }
 
         Log::info('Scheduled generation run completed.', [
             'topics_commissioned' => $commissioned,
@@ -154,13 +172,22 @@ class DispatchDueTopicsJob implements ShouldQueue
             return 0;
         }
 
-        if ($this->spentToday() >= (float) config('longform.daily_budget_usd')) {
+        // Like the per-task ceiling in StageRunner::charge(), this guards
+        // money. On the subscription transport the figure recorded is only
+        // what the same tokens would have cost on the API, so enforcing it
+        // would stop a queue that is costing nothing. The allowance is the
+        // real limit there.
+        $budget = config('llm.longform.transport') === 'claude-code'
+            ? 0.0
+            : (float) config('longform.daily_budget_usd');
+
+        if ($budget > 0 && $this->spentToday() >= $budget) {
             // The fleet cap. A document already running finishes — abandoning
             // a part-written book wastes everything already paid for — but
             // nothing new starts until tomorrow.
             Log::warning('Long-form starts paused: the daily budget is spent.', [
                 'spent' => $this->spentToday(),
-                'budget' => config('longform.daily_budget_usd'),
+                'budget' => $budget,
             ]);
 
             return 0;

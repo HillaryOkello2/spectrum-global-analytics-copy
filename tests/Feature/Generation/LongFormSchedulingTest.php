@@ -166,3 +166,71 @@ it('does not lift the ceiling on work already in flight', function (): void {
 
     expect((float) $task->refresh()->cost_limit_usd)->toBe(8.0);
 });
+
+/**
+ * One a day is not a queue when six hundred topics are filed, so the starter
+ * also runs every quarter hour. That tick must do only the third pass: the
+ * first commissions a daily brief, and commissioning it ninety-six times a
+ * day would publish it ninety-six times.
+ */
+it('starts filed topics without re-commissioning the recurring editions', function (): void {
+    $brief = Component::factory()->create([
+        'workflow' => Workflow::Legacy,
+        'generation_frequency' => Frequency::Daily,
+        'topic_prompt' => 'A topic for today.',
+        'prompt_template' => 'Write it.',
+    ]);
+
+    $filed = Topic::factory()->for(Component::factory()->longForm(Workflow::Single))->create([
+        'last_generated_at' => null,
+    ]);
+
+    (new DispatchDueTopicsJob(longFormOnly: true))->handle(app(GenerationPipeline::class));
+
+    expect($filed->refresh()->generationTasks()->count())->toBe(1)
+        ->and($brief->topics()->count())->toBe(0);
+});
+
+/**
+ * The daily budget guards money. The subscription transport spends none — the
+ * figure recorded is what the same tokens would have cost on the API — so
+ * enforcing it there would halt a queue that is costing nothing, exactly as
+ * the per-task ceiling would have.
+ */
+it('does not hold the queue against a budget the subscription never spends', function (): void {
+    config([
+        'llm.longform.transport' => 'claude-code',
+        'longform.daily_budget_usd' => 1,
+    ]);
+
+    GenerationTask::factory()
+        ->for(Topic::factory()->for(Component::factory()->longForm(Workflow::Book)))
+        ->create(['queued_at' => now(), 'cost_usd' => 500, 'status' => TaskStatus::Published]);
+
+    $waiting = Topic::factory()->for(Component::factory()->longForm(Workflow::Single))->create([
+        'last_generated_at' => null,
+    ]);
+
+    (new DispatchDueTopicsJob(longFormOnly: true))->handle(app(GenerationPipeline::class));
+
+    expect($waiting->refresh()->generationTasks()->count())->toBe(1);
+});
+
+it('still holds the queue against a budget the API route really spends', function (): void {
+    config([
+        'llm.longform.transport' => 'api',
+        'longform.daily_budget_usd' => 1,
+    ]);
+
+    GenerationTask::factory()
+        ->for(Topic::factory()->for(Component::factory()->longForm(Workflow::Book)))
+        ->create(['queued_at' => now(), 'cost_usd' => 500, 'status' => TaskStatus::Published]);
+
+    $waiting = Topic::factory()->for(Component::factory()->longForm(Workflow::Single))->create([
+        'last_generated_at' => null,
+    ]);
+
+    (new DispatchDueTopicsJob(longFormOnly: true))->handle(app(GenerationPipeline::class));
+
+    expect($waiting->refresh()->generationTasks()->count())->toBe(0);
+});

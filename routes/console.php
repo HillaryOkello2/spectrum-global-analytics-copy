@@ -25,6 +25,17 @@ Schedule::command(
 // Monthly/Quarterly due-ness per Topic; the job fans out to the llm queue.
 Schedule::job(new DispatchDueTopicsJob)->dailyAt('00:05');
 
+// The filed long-form topics, worked through one at a time. The daily tick
+// above starts one a day, which for a list of six hundred is not a queue but
+// a two-year wait. This asks every quarter hour instead: `max_concurrent`
+// still allows only one document at once, so the question is almost always
+// answered "one is already running" and nothing happens — but the quarter
+// hour after a document finishes, the next one starts, with nobody present.
+Schedule::job(new DispatchDueTopicsJob(longFormOnly: true))
+    ->everyFifteenMinutes()
+    ->withoutOverlapping()
+    ->name('longform-start');
+
 // A long-form document is ten to forty model calls over hours. A worker
 // killed mid-stage leaves a row that looks exactly like work in progress, so
 // nothing else notices; without this a book sits 80% written, and paid for,
