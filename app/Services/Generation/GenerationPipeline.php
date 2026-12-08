@@ -36,6 +36,7 @@ class GenerationPipeline
     public function __construct(
         private readonly ProductCodeService $codes,
         private readonly PromptRenderer $renderer,
+        private readonly LongFormPromptRenderer $longFormRenderer,
         private readonly AbstractExtractor $abstracts,
         private readonly QaReportParser $qaReports,
     ) {}
@@ -199,7 +200,13 @@ class GenerationPipeline
             // Allocated under the same transaction as the insert — that is
             // what makes the sequence lock meaningful.
             'code' => $this->codes->allocate($topic->component),
-            'title' => str($this->renderer->renderTitle($topic))->limit(250)->value(),
+            // Long-form components title with {{SLOT}}, which the bracket
+            // renderer leaves untouched — so the product was stored titled
+            // literally "{{TOPIC}}". Each component's own renderer must
+            // write its own title.
+            'title' => str($topic->component->isLongForm()
+                ? $this->longFormRenderer->renderTitle($topic)
+                : $this->renderer->renderTitle($topic))->limit(250)->value(),
             // Each prompt names its subtitle slot differently. Truncated like
             // the title: both columns are varchar(255), the value comes from a
             // model, and a long one must not take down the insert — GPT-4o

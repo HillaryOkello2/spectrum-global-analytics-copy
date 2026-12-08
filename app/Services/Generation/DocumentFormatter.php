@@ -34,6 +34,49 @@ class DocumentFormatter
         'BLUEPRINT DATA',
     ];
 
+    /**
+     * Split a reply into the parts that have different destinations.
+     *
+     * The prompts ask the model to append a public abstract and, after it,
+     * an audit report headed "NOT FOR PUBLICATION". Both arrive inside the
+     * same text as the document. The abstract belongs on the product, the
+     * audit report belongs nowhere a subscriber can reach, and neither
+     * belongs in the body — the first live run published the audit report's
+     * heading straight into the essay.
+     *
+     * @return array{body: string, abstract: ?string, auditReport: ?string}
+     */
+    public function split(string $markdown): array
+    {
+        $auditReport = null;
+        $abstract = null;
+
+        // Everything from the audit heading to the end is the working paper.
+        if (preg_match('/^#{0,6}\s*AUDIT REPORT \(NOT FOR PUBLICATION\).*$/mi', $markdown, $m, PREG_OFFSET_CAPTURE)) {
+            $at = $m[0][1];
+            $auditReport = trim(substr($markdown, $at));
+            $markdown = rtrim(substr($markdown, 0, $at));
+        }
+
+        // The abstract runs from its own heading to the next heading.
+        if (preg_match('/^#{0,6}\s*PUBLIC ABSTRACT[^\n]*$/mi', $markdown, $m, PREG_OFFSET_CAPTURE)) {
+            $at = $m[0][1];
+            $after = substr($markdown, $at + strlen($m[0][0]));
+            $end = preg_match('/^#{1,6}\s+\S/m', $after, $next, PREG_OFFSET_CAPTURE)
+                ? $next[0][1]
+                : strlen($after);
+
+            $abstract = trim(substr($after, 0, $end)) ?: null;
+            $markdown = rtrim(substr($markdown, 0, $at))."\n\n".ltrim(substr($after, $end));
+        }
+
+        return [
+            'body' => $this->format($markdown),
+            'abstract' => $abstract,
+            'auditReport' => $auditReport,
+        ];
+    }
+
     public function format(string $markdown): string
     {
         $text = $this->stripCover($markdown);

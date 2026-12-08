@@ -5,6 +5,7 @@ namespace App\Services\Llm\LongForm;
 use App\Services\Llm\LongForm\Contracts\MessagesTransport;
 use App\Services\Llm\LongForm\DTOs\LongFormUsage;
 use App\Services\Llm\LongForm\DTOs\StageResponse;
+use Throwable;
 
 /**
  * A scripted model, for tests and for local work with no key.
@@ -26,6 +27,8 @@ class FakeLongFormTransport implements MessagesTransport
     /** @var array<int, array{messages: array<int, mixed>, system: array<int, mixed>}> */
     public array $sent = [];
 
+    private ?Throwable $failure = null;
+
     public function queue(StageResponse ...$responses): self
     {
         foreach ($responses as $response) {
@@ -43,9 +46,24 @@ class FakeLongFormTransport implements MessagesTransport
         return $this->queue(self::reply($text, outputTokens: $outputTokens));
     }
 
+    /**
+     * A model that cannot be reached. Which failure is the point of the test:
+     * the pipeline treats an allowance pause and a crash as opposites.
+     */
+    public function willThrow(Throwable $failure): self
+    {
+        $this->failure = $failure;
+
+        return $this;
+    }
+
     public function send(array $messages, array $system = []): StageResponse
     {
         $this->sent[] = ['messages' => $messages, 'system' => $system];
+
+        if ($this->failure !== null) {
+            throw $this->failure;
+        }
 
         return count($this->queue) > 1
             ? array_shift($this->queue)

@@ -51,6 +51,7 @@ class StageRunner
         private readonly FixApplier $applier,
         private readonly QualityChecker $checker,
         private readonly BlueprintApprover $blueprints,
+        private readonly LongFormVariableFiller $filler,
     ) {}
 
     /**
@@ -114,8 +115,13 @@ class StageRunner
         // before the model is told what to write.
         $product = $this->pipeline->beginGeneration($task);
 
+        // The portal collects a title and a component; the prompts want
+        // more. Filled once, before the first render, and stored — so a
+        // retry writes the same document rather than a different one.
+        $topic = $this->filler->fill($task->topic);
+
         $prompt = $this->renderer->renderFor(
-            $task->topic,
+            $topic,
             $product->code,
             $task->information_cutoff ?? now(),
         );
@@ -341,6 +347,16 @@ class StageRunner
 
         $limit = (float) ($task->cost_limit_usd ?? 0);
 
+        // The ceiling guards money. On the subscription transport no money
+        // is spent — the figure recorded is what the same tokens would have
+        // cost on the API, kept so the two routes can be compared — so
+        // enforcing it there would stop a book that is costing nothing. The
+        // weekly allowance is the real limit on that route, and the provider
+        // reports it as a usage limit when it runs out.
+        if (config('llm.longform.transport') === 'claude-code') {
+            $limit = 0.0;
+        }
+
         if ($limit > 0 && $spent > $limit) {
             Log::warning('Long-form task stopped at its spend ceiling.', [
                 'task' => $task->id, 'spent' => $spent, 'limit' => $limit,
@@ -359,14 +375,21 @@ class StageRunner
      */
     private function assemble(GenerationTask $task): void
     {
-        $body = $task->stages()
+        $parts = $task->stages()
             ->get()
             ->filter(fn (GenerationStage $stage) => $stage->key->isReaderText() && $stage->isDone())
-            ->sortBy([
-                fn (GenerationStage $s) => $s->key === StageKey::Matter ? 1 : 0,
-                fn (GenerationStage $s) => $s->sequence,
-            ])
-            ->map(fn (GenerationStage $stage) => $this->formatter->format($stage->readerText()))
+            // Composite key for the same reason as StagePlanner::nextFor:
+            // an array of closures is not a multi-key sort.
+            ->sortBy(fn (GenerationStage $s) => ($s->key === StageKey::Matter ? 1000000 : 0) + $s->sequence)
+            ->map(fn (GenerationStage $stage) => $this->formatter->split($stage->readerText()))
+            ->values();
+
+        // The abstract the prompt asked the model to write, rather than one
+        // guessed from the body by an extractor looking for an "Executive
+        // Summary" heading that four of these six products do not have.
+        $abstract = $parts->pluck('abstract')->filter()->first();
+
+        $body = $parts->pluck('body')
             ->filter(fn (string $text) => trim($text) !== '')
             ->implode("\n\n");
 
@@ -386,7 +409,7 @@ class StageRunner
             ]);
         }
 
-        $this->pipeline->completeLongForm($task, $body, null, $this->report($problems, $unresolved, $task));
+        $this->pipeline->completeLongForm($task, $body, $abstract, $this->report($problems, $unresolved, $task));
     }
 
     /**

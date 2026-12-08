@@ -153,10 +153,14 @@ class StagePlanner
             return null;
         }
 
-        return $pending->sortBy([
-            fn (GenerationStage $stage) => $this->rank($stage->key),
-            fn (GenerationStage $stage) => $stage->sequence,
-        ])->first();
+        // One composite key, not an array of closures: `sortBy` reads an
+        // array as a multi-column spec with its own shape, and a pair of
+        // bare closures silently sorts by neither — which put assembly
+        // before the audit and finished a document that had not been
+        // checked.
+        return $pending
+            ->sortBy(fn (GenerationStage $stage) => $this->rank($stage->key) * 1000 + $stage->sequence)
+            ->first();
     }
 
     private function rank(StageKey $key): int

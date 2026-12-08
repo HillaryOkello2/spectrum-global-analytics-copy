@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Services\Llm\LlmCallRecorder;
 use App\Services\Llm\LongForm\AnthropicLongFormTransport;
+use App\Services\Llm\LongForm\ClaudeCodeTransport;
 use App\Services\Llm\LongForm\Contracts\MessagesTransport;
 use Illuminate\Http\Client\Events\ConnectionFailed;
 use Illuminate\Http\Client\Events\RequestSending;
@@ -30,7 +31,12 @@ class LlmServiceProvider extends ServiceProvider
         // resolved by the driver manager above. A test swaps this one binding
         // for a scripted transport and exercises the whole pipeline without a
         // key, which is the only way any of it can be tested at all.
-        $this->app->bind(MessagesTransport::class, AnthropicLongFormTransport::class);
+        $this->app->bind(MessagesTransport::class, fn () => match (config('llm.longform.transport')) {
+            // Runs on a claude.ai subscription rather than a Console
+            // balance. See ClaudeCodeTransport for what that costs instead.
+            'claude-code' => new ClaudeCodeTransport,
+            default => new AnthropicLongFormTransport,
+        });
     }
 
     public function boot(): void

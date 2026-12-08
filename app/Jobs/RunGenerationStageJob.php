@@ -7,6 +7,7 @@ use App\Exceptions\LongFormStageException;
 use App\Models\GenerationStage;
 use App\Services\Generation\GenerationPipeline;
 use App\Services\Generation\StageRunner;
+use DateTimeInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\DB;
@@ -38,6 +39,24 @@ class RunGenerationStageJob implements ShouldQueue
 
     public int $timeout;
 
+    /**
+     * How long this stage may keep asking to be run again.
+     *
+     * `$tries` is one on purpose, and the queue counts a release as an
+     * attempt — so without this, the first pause for the subscription
+     * allowance came back as "attempted too many times" and failed the whole
+     * document. A book pauses every four or five chapters, so that is not an
+     * edge case; it is the second half of every book.
+     *
+     * Judging by the clock instead is only safe because `handle()` below
+     * fails anything that is not a deliberate release: a genuine crash ends
+     * the document on its first attempt, as it did before.
+     */
+    public function retryUntil(): DateTimeInterface
+    {
+        return now()->addHours((int) config('llm.longform.resume_window_hours', 48));
+    }
+
     public function __construct(public GenerationStage $stage)
     {
         $this->onQueue($stage->task->topic->component->queue_name);
@@ -66,6 +85,13 @@ class RunGenerationStageJob implements ShouldQueue
                 return;
             }
 
+            $this->fail($e);
+
+            return;
+        } catch (Throwable $e) {
+            // Not a release, so not something to come back to. Without this
+            // the retry window above would hand a real crash back every few
+            // minutes for two days.
             $this->fail($e);
 
             return;

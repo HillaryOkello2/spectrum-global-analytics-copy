@@ -103,3 +103,25 @@ it('ignores a single brace and a lowercase name', function (): void {
 
     expect(lfRenderer()->render($template, []))->toBe($template);
 });
+
+it('titles the product from the editor title, not the raw template', function (): void {
+    // The first live run stored a product literally titled "{{TOPIC}}": the
+    // bracket renderer leaves {{SLOT}} alone, so an unrendered template went
+    // straight onto the product record.
+    $component = Component::factory()->longForm(Workflow::Single)->create([
+        'title_template' => '{{TOPIC}}',
+    ]);
+    $topic = Topic::factory()->for($component)->create([
+        'title' => 'The Architecture of Monetary Coercion',
+        'variables' => ['TOPIC' => 'The Architecture of Monetary Coercion'],
+    ]);
+
+    expect(lfRenderer()->renderTitle($topic))->toBe('The Architecture of Monetary Coercion');
+});
+
+it('falls back to the editor title rather than shipping a template', function (): void {
+    $component = Component::factory()->longForm()->create(['title_template' => '{{NOBODY_FILLED_THIS}}']);
+    $topic = Topic::factory()->for($component)->create(['title' => 'A filed topic']);
+
+    expect(lfRenderer()->renderTitle($topic))->toBe('A filed topic');
+});

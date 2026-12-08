@@ -1,0 +1,602 @@
+[
+  {
+    "number": 1,
+    "title": "The Gulf After the War",
+    "tagline": "A security order rebuilt when the guarantors themselves were targets.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 2,
+    "title": "The Hormuz Doctrine",
+    "tagline": "How one strait rewrote the rules of energy and force.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 3,
+    "title": "Ukraine and the New Europe",
+    "tagline": "The war that built a continent’s military.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 4,
+    "title": "The Nuclear Threshold",
+    "tagline": "A world where more states can build the bomb than ever before.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 5,
+    "title": "After Arms Control",
+    "tagline": "Deterrence without treaties.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 6,
+    "title": "The Drone Century",
+    "tagline": "How cheap machines are reshaping war, budgets and doctrine.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 7,
+    "title": "The Shield Problem",
+    "tagline": "Missile defense, interceptor economics and the limits of protection.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 8,
+    "title": "Wars Without Armies",
+    "tagline": "Proxies, militias and the privatization of force.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 9,
+    "title": "The Escalation Ladder Rebuilt",
+    "tagline": "How wars start, spread and end in a multipolar age.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 10,
+    "title": "The Decision Window",
+    "tagline": "AI, speed and the compression of strategic time.",
+    "category": "War, Deterrence and Security Architecture"
+  },
+  {
+    "number": 11,
+    "title": "The Long Truce",
+    "tagline": "US-China relations in an age of managed rivalry.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 12,
+    "title": "The Taiwan Scenario Book",
+    "tagline": "Blockade, quarantine and the economics of the unthinkable.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 13,
+    "title": "Beijing’s Grand Strategy",
+    "tagline": "How China plans to win a world it does not yet lead.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 14,
+    "title": "The Donroe Doctrine",
+    "tagline": "America’s Western Hemisphere strategy and the end of the post-1945 bargain.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 15,
+    "title": "Russia After the War",
+    "tagline": "Weakened, militarized and still dangerous.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 16,
+    "title": "The Moscow-Beijing Axis",
+    "tagline": "Strategic partnership, structural mistrust.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 17,
+    "title": "India Rising",
+    "tagline": "The state everyone courts and no one controls.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 18,
+    "title": "The Middle Powers’ Moment",
+    "tagline": "Turkey, Saudi Arabia, India, Brazil and the art of hedging.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 19,
+    "title": "Greenland and the Arctic Century",
+    "tagline": "Ice, minerals and the new northern frontier.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 20,
+    "title": "The Scramble for Africa 2.0",
+    "tagline": "Capital, security and competing patrons.",
+    "category": "Great-Power Rivalry"
+  },
+  {
+    "number": 21,
+    "title": "The Chokepoint Atlas",
+    "tagline": "Where the world economy is one accident from crisis.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 22,
+    "title": "The New Energy Security",
+    "tagline": "From barrels to grids, molecules and minerals.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 23,
+    "title": "Gas Power",
+    "tagline": "LNG and the new geopolitics of molecules.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 24,
+    "title": "The Nuclear Return",
+    "tagline": "Reactors, uranium and strategic autonomy.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 25,
+    "title": "The Gulf After Oil",
+    "tagline": "Post-oil ambitions in the world’s most exposed region.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 26,
+    "title": "The Red Sea Reordered",
+    "tagline": "Shipping, Suez and the geography of risk.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 27,
+    "title": "The Wired Ocean",
+    "tagline": "Subsea cables, pipelines and the fragile backbone of the world.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 28,
+    "title": "Sea Power Reborn",
+    "tagline": "Navies, merchant fleets and the defense of global trade.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 29,
+    "title": "The Shadow Fleet",
+    "tagline": "Sanctions, ghost tankers and the black market in energy.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 30,
+    "title": "Grid Wars",
+    "tagline": "Power systems as strategic targets.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 31,
+    "title": "The Debt Reckoning",
+    "tagline": "Peak public debt and the politics of the bill.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 32,
+    "title": "The Bond Market Strikes Back",
+    "tagline": "How yields discipline governments.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 33,
+    "title": "The Stagflation Trap",
+    "tagline": "Energy shocks, inflation and policy with no good options.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 34,
+    "title": "After the Dollar?",
+    "tagline": "Reserve currencies, alternatives and the power of inertia.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 35,
+    "title": "Sanctions: The Weapon That Teaches",
+    "tagline": "Power, adaptation and the limits of economic coercion.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 36,
+    "title": "The Sovereign Gold Rush",
+    "tagline": "Why central banks buy the asset no one can freeze.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 37,
+    "title": "The Tariff Age",
+    "tagline": "Trade as permanent conflict.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 38,
+    "title": "Sovereigns in Distress",
+    "tagline": "Emerging-market debt and the next crisis.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 39,
+    "title": "The AI Bubble Question",
+    "tagline": "Valuation, concentration and systemic risk.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 40,
+    "title": "Sovereign Capital",
+    "tagline": "How wealth funds became instruments of statecraft.",
+    "category": "Global Economy, Debt and Finance"
+  },
+  {
+    "number": 41,
+    "title": "Sovereign AI",
+    "tagline": "Nations, compute and the race for national intelligence.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 42,
+    "title": "The Silicon Strait",
+    "tagline": "Semiconductors, Taiwan and the world beyond it.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 43,
+    "title": "Machines at War",
+    "tagline": "Autonomy, AI and the future of command.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 44,
+    "title": "Cyber Siege",
+    "tagline": "Critical infrastructure as the new frontline.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 45,
+    "title": "The Contested Heavens",
+    "tagline": "Space, satellites and the militarization of orbit.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 46,
+    "title": "The Truth Crisis",
+    "tagline": "Synthetic media, information war and the collapse of shared reality.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 47,
+    "title": "The Quantum Threshold",
+    "tagline": "Encryption, secrecy and the end of digital trust.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 48,
+    "title": "The Splinternet",
+    "tagline": "Digital sovereignty and the fracturing of the global network.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 49,
+    "title": "The Biological Century",
+    "tagline": "Biotechnology, biosecurity and strategic advantage.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 50,
+    "title": "Platform Power",
+    "tagline": "Technology giants as geopolitical actors.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 51,
+    "title": "The Mineral Weapon",
+    "tagline": "Rare earths and the logic of leverage.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 52,
+    "title": "The Small Metals",
+    "tagline": "Gallium, germanium, antimony and the hidden veto points.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 53,
+    "title": "The Battery Belt",
+    "tagline": "Lithium, cobalt and the contest for the electric age.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 54,
+    "title": "The Depths",
+    "tagline": "Deep-sea mining and the last unclaimed frontier.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 55,
+    "title": "Resource Nationalism",
+    "tagline": "When producers take back the value chain.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 56,
+    "title": "The Friend-Shoring Illusion",
+    "tagline": "The price of resilience.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 57,
+    "title": "Hunger Power",
+    "tagline": "Food, fertilizer and the geopolitics of calories.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 58,
+    "title": "The Medicine Chain",
+    "tagline": "Pharmaceutical dependence and national security.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 59,
+    "title": "Arsenal of Democracies?",
+    "tagline": "Rebuilding defense industrial capacity.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 60,
+    "title": "Copper and Power",
+    "tagline": "The metal that decides the energy transition.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 61,
+    "title": "After COP",
+    "tagline": "Climate diplomacy and its limits.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 62,
+    "title": "The Threat Multiplier",
+    "tagline": "Climate and the new map of conflict.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 63,
+    "title": "The Water Frontier",
+    "tagline": "Rivers, dams and the wars to come.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 64,
+    "title": "The Great Migration",
+    "tagline": "Climate displacement and the politics of borders.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 65,
+    "title": "Who Pays?",
+    "tagline": "Climate finance and the Global South.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 66,
+    "title": "The Carbon Border",
+    "tagline": "Trade, climate and the new protectionism.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 67,
+    "title": "The Food Shock",
+    "tagline": "Energy, fertilizer and the next global hunger crisis.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 68,
+    "title": "The Nature Deficit",
+    "tagline": "Biodiversity collapse as economic risk.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 69,
+    "title": "Engineering the Climate",
+    "tagline": "Geoengineering and the governance gap.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 70,
+    "title": "The Uninsurable World",
+    "tagline": "Extreme weather and the retreat of risk capital.",
+    "category": "Climate, Environment, Food and Water"
+  },
+  {
+    "number": 71,
+    "title": "Sudan: Anatomy of a Collapse",
+    "tagline": "The war the world looked away from.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 72,
+    "title": "The Sahel Reconsidered",
+    "tagline": "Coups, contractors and the new scramble.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 73,
+    "title": "Venezuela After Maduro",
+    "tagline": "Oil, power and the politics of transition.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 74,
+    "title": "The Subcontinent’s Fault Line",
+    "tagline": "India, Pakistan and nuclear brinkmanship.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 75,
+    "title": "The Peninsula",
+    "tagline": "North Korea, the South and the great-power shadow.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 76,
+    "title": "Turkey: The Pivot State",
+    "tagline": "A NATO member with its own map.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 77,
+    "title": "The Rebuilding Vacuum",
+    "tagline": "Iraq, Syria and the cost of unfinished wars.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 78,
+    "title": "Haiti and the Failed-State Problem",
+    "tagline": "Collapse on America’s doorstep.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 79,
+    "title": "Central Asia’s Great Game",
+    "tagline": "Russia, China and the contested heartland.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 80,
+    "title": "The Horn",
+    "tagline": "Ports, rivers and rivalries on Africa’s edge.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 81,
+    "title": "The Strongman Premium",
+    "tagline": "Why order sells in an age of disorder.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 82,
+    "title": "America’s Inner Fracture",
+    "tagline": "Domestic volatility as a global risk.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 83,
+    "title": "Europe Rearmed",
+    "tagline": "From peace dividend to war economy.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 84,
+    "title": "The Succession Problem",
+    "tagline": "When aging strongmen leave the stage.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 85,
+    "title": "Demographic Destiny",
+    "tagline": "Aging powers, youth bulges and the shape of 2050.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 86,
+    "title": "The Legitimacy Contest",
+    "tagline": "Liberalism, authoritarian capitalism and political Islam.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 87,
+    "title": "Hacking Belief",
+    "tagline": "Elections, disinformation and democratic defense.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 88,
+    "title": "The Jobless Question",
+    "tagline": "AI, automation and social stability.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 89,
+    "title": "The Next Pandemic",
+    "tagline": "Preparedness, politics and the price of forgetting.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 90,
+    "title": "Criminal Sovereigns",
+    "tagline": "Organized crime as a geopolitical actor.",
+    "category": "Governance, Society and Ideology"
+  },
+  {
+    "number": 91,
+    "title": "Brokers of the Middle",
+    "tagline": "Qatar, Oman, Turkey and the new diplomacy of mediation.",
+    "category": "Global Order and Leadership Strategy"
+  },
+  {
+    "number": 92,
+    "title": "BRICS: Club or Counter-Order?",
+    "tagline": "Expansion without a doctrine.",
+    "category": "Global Order and Leadership Strategy"
+  },
+  {
+    "number": 93,
+    "title": "NATO’s Reckoning",
+    "tagline": "Burden-sharing, doubt and the Atlantic bargain.",
+    "category": "Global Order and Leadership Strategy"
+  },
+  {
+    "number": 94,
+    "title": "Law Without Enforcers",
+    "tagline": "The erosion of the international legal order.",
+    "category": "Global Order and Leadership Strategy"
+  },
+  {
+    "number": 95,
+    "title": "The Rulebook Wars",
+    "tagline": "Standards, data and the fight to write the next global rules.",
+    "category": "Global Order and Leadership Strategy"
+  },
+  {
+    "number": 96,
+    "title": "The Geopolitical Board",
+    "tagline": "A director’s guide to political risk.",
+    "category": "Global Order and Leadership Strategy"
+  },
+  {
+    "number": 97,
+    "title": "The Strategist’s Handbook",
+    "tagline": "Scenario planning for an age of discontinuity.",
+    "category": "Global Order and Leadership Strategy"
+  },
+  {
+    "number": 98,
+    "title": "Aid Under Fire",
+    "tagline": "Humanitarian action in a world of closed doors.",
+    "category": "Global Order and Leadership Strategy"
+  },
+  {
+    "number": 99,
+    "title": "The Petrodollar’s Next Patrons",
+    "tagline": "Where Gulf capital goes in a fractured world.",
+    "category": "Global Order and Leadership Strategy"
+  },
+  {
+    "number": 100,
+    "title": "A New Security Architecture for a Fractured World",
+    "tagline": "The capstone: a blueprint for order after the old order.",
+    "category": "Global Order and Leadership Strategy"
+  }
+]

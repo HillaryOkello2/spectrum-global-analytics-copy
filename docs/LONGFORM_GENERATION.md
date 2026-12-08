@@ -48,6 +48,125 @@ imposed by a context limit.
 
 ---
 
+## Two ways to reach the model
+
+`LONGFORM_TRANSPORT` picks one. The pipeline above is identical either way.
+
+| | `api` | `claude-code` |
+|---|---|---|
+| Route | Messages API, Anthropic PHP SDK | the Claude Code CLI, shelled out to |
+| Pays with | Console credit balance | a claude.ai subscription's weekly allowance |
+| Per-call overhead | none | the CLI's own system prompt, ~60k cache tokens a call |
+| Search counts | reported | **always 0** — the CLI's web tools are harness tools, not the API's server tools, so a run with 107 citations still reads as 0 searches |
+| Costs recorded | real charges | list prices, for comparison only; nobody is billed |
+
+### Running on the subscription
+
+The CLI prefers an API key over a claude.ai login, and Laravel exports `.env`
+into every subprocess — so `ANTHROPIC_API_KEY` must be **removed** from the
+child environment or generation silently reaches for the Console balance and
+fails on credit. The transport does that.
+
+It also needs a login of its own, or it spends whichever account the person
+at the keyboard is signed into:
+
+```bash
+mkdir -p ~/.claude-spectrum
+CLAUDE_CONFIG_DIR=~/.claude-spectrum claude auth login --claudeai --email <work address>
+```
+
+```dotenv
+LONGFORM_TRANSPORT=claude-code
+LONGFORM_CLI_CONFIG_DIR=/Users/hillary/.claude-spectrum
+```
+
+Check it with `CLAUDE_CONFIG_DIR=~/.claude-spectrum claude auth status` — it
+costs nothing and names the account.
+
+Two flags matter and are easy to confuse: `--tools` makes a tool *available*,
+`--allowedTools` *permits* it. With only the first, the model asks, nothing
+answers, and it writes from memory — the first live run came back with 32
+`[VERIFY]` markers and a note that it had no access to live sources.
+
+### Measured, 7 December 2026
+
+One Analytics Essay, end to end on a Pro subscription:
+
+| | |
+|---|---|
+| Draft | 393s |
+| Audit | 277s |
+| Assemble | instant (no model) |
+| **Total** | **11 minutes** |
+| Output | 5,277 words, 2 tables, 107 citations, 20 sources |
+| Audit | 20 fixes offered, 20 applied, 0 skipped, GREEN LIGHT |
+| List-price equivalent | $2.13 (not charged) |
+
+Caught by the script checks and passed to the proofreader: 327 words over the
+4,950 ceiling, no "indicator" section, 4 unresolved `[UNVERIFIED]` markers.
+
+---
+
+## Length, and where the numbers come from
+
+Straight from the "Output length" line of each prompt in the client's own
+library (`docs/docx/Saturn_Prompt_Library.docx`) — **not** derived from the
+target variable, which is the mistake that cost the first essay.
+
+| Product | Client's length | Pages | Target sent to the model |
+|---|---|---|---|
+| ES Essay | 4,000–6,000 | 10–14 | `WORD_COUNT` 5,500 |
+| CC Close-Circuit Brief | 3,500–5,500 | 8–12 | set in the prompt |
+| RP Research Paper | 8,000–14,000 | 15–40 | `LENGTH` 12,000 |
+| WP White Paper | 12,000–18,000 | 30–45 | set in the prompt |
+| HM Crisis Simulation | 12,000–20,000 | — | set in the prompt |
+| BS Book | 70,000–100,000 | ~165 | `WORDS_PER_CHAPTER` 6,500 × 14 |
+
+Two things to keep straight, because getting either wrong shortens every
+document this system writes:
+
+**The range is the product's, not the target's.** The essay range was first
+set to the target plus or minus ten per cent (4,050–4,950) because that is
+what the prompt text says about its own target. The client specifies
+4,000–6,000. The derived band is a third as wide, and a perfectly good
+5,277-word essay was reported as over-length.
+
+**The target is an instruction, not a hope.** A model told "about 4,500
+words" writes about 4,500 words. The first essays landed at 4,785 and 5,277
+because that is what they were asked for. Targets now sit near the top of
+each client range, so a document that drifts low still lands inside it.
+
+---
+
+## Loading the client's topics
+
+Six hundred topics, one list per product, extracted from the client's `.docx`
+files into `database/seeders/topics/*.json` so the production host needs no
+converter and six hundred rows can be reviewed in a diff first.
+
+Every topic carries its working tagline. The white paper list is a table
+rather than a numbered list, so those also carry `COUNTRY`, `POLICY_DOMAIN`
+and `CORE_PROBLEM` — three of the seven values that prompt would otherwise
+ask the model to invent.
+
+```bash
+php artisan topics:import --dry-run        # all six, changes nothing
+php artisan topics:import ES --only=12     # one topic
+php artisan topics:import ES --limit=5 --activate
+```
+
+**Imported inactive by default.** An active topic is a document the
+scheduler will start and pay for, and the client's plan is to sign off each
+product type before any of them run unattended. `--activate` is the
+deliberate second step. Titles are matched loosely on re-import, so running
+it twice does not write the same document twice.
+
+Regenerating the JSON after a new list arrives needs `pandoc` and the script
+in this session's scratchpad; it is a one-off per delivery, not part of a
+deploy.
+
+---
+
 ## Money
 
 A book measured at roughly **$43** in the client's test run, across about

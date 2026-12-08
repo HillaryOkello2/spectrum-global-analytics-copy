@@ -1,0 +1,602 @@
+[
+  {
+    "number": 1,
+    "title": "Iran’s Decision Circle",
+    "tagline": "Who really decides in Tehran.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 2,
+    "title": "The Hormuz Playbook",
+    "tagline": "Leverage without closure.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 3,
+    "title": "After the Interim Accord",
+    "tagline": "Fourteen points, few answers.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 4,
+    "title": "Iran’s Remaining Nuclear Capability",
+    "tagline": "What survived the bombing.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 5,
+    "title": "The Qatar-Pakistan Channel",
+    "tagline": "Mediation as strategy.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 6,
+    "title": "Israel’s Northern Calculus",
+    "tagline": "Lebanon after the ceasefire.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 7,
+    "title": "The Gulf Security Reset",
+    "tagline": "Rethinking protection after the strikes.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 8,
+    "title": "Saudi Arabia at a Crossroads",
+    "tagline": "Pipeline, project and posture.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 9,
+    "title": "Iraq’s Fragile Balance",
+    "tagline": "Between Washington, Tehran and the militias.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 10,
+    "title": "Syria’s Uncertain Settlement",
+    "tagline": "A transition under pressure.",
+    "category": "Gulf and Middle East"
+  },
+  {
+    "number": 11,
+    "title": "Beijing’s Reading of the Truce",
+    "tagline": "Time-buying or true thaw?",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 12,
+    "title": "China’s Economic Stress Points",
+    "tagline": "What Beijing cannot say aloud.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 13,
+    "title": "The Taiwan Warning Indicators",
+    "tagline": "Signals before the storm.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 14,
+    "title": "The PLA Modernisation Brief",
+    "tagline": "Capability versus intent.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 15,
+    "title": "China’s Rare-Earth Leverage",
+    "tagline": "A strategy of calibrated denial.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 16,
+    "title": "Washington’s China Strategy",
+    "tagline": "Containment, competition or deal?",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 17,
+    "title": "Japan’s New Security Posture",
+    "tagline": "A normalising power.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 18,
+    "title": "The Korean Peninsula Assessment",
+    "tagline": "Pyongyang’s leverage.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 19,
+    "title": "India’s Balancing Act",
+    "tagline": "Strategic autonomy under pressure.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 20,
+    "title": "Southeast Asia’s Hedging",
+    "tagline": "How small states manage giants.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 21,
+    "title": "Moscow’s Negotiating Strategy",
+    "tagline": "Talk while advancing.",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 22,
+    "title": "Ukraine’s Staying Power",
+    "tagline": "Manpower, money and morale.",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 23,
+    "title": "Russia’s War Economy",
+    "tagline": "Resilient or hollowing out?",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 24,
+    "title": "Europe’s Rearmament Reality",
+    "tagline": "Money is not capability.",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 25,
+    "title": "The Greenland Question",
+    "tagline": "A crisis inside the alliance.",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 26,
+    "title": "The Hybrid War Brief",
+    "tagline": "Drones, sabotage and subversion.",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 27,
+    "title": "Belarus and the Eastern Flank",
+    "tagline": "The quiet extension of Russian power.",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 28,
+    "title": "Moldova and the Black Sea",
+    "tagline": "Europe’s soft underbelly.",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 29,
+    "title": "Hungary’s Reset",
+    "tagline": "A new government, an old Union.",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 30,
+    "title": "Post-War Ukraine Security Architecture",
+    "tagline": "Guarantees that deter.",
+    "category": "Russia, Ukraine and Europe"
+  },
+  {
+    "number": 31,
+    "title": "The Oil Market After Hormuz",
+    "tagline": "Pricing peace and war.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 32,
+    "title": "LNG’s New Geography",
+    "tagline": "Qatar, the US and the buyers’ scramble.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 33,
+    "title": "The Strategic Reserves Brief",
+    "tagline": "How much buffer is left?",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 34,
+    "title": "The Red Sea After the War",
+    "tagline": "Houthi capability and shipping risk.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 35,
+    "title": "War-Risk Insurance",
+    "tagline": "The market that prices conflict.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 36,
+    "title": "Undersea Infrastructure Threats",
+    "tagline": "Mapping the vulnerable lines.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 37,
+    "title": "The Russian Shadow Fleet",
+    "tagline": "Enforcement and escalation.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 38,
+    "title": "Nuclear Energy’s Strategic Return",
+    "tagline": "Fuel, reactors and vendor politics.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 39,
+    "title": "The Arctic Brief",
+    "tagline": "Routes, resources and rivalry.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 40,
+    "title": "Grid Vulnerability",
+    "tagline": "The soft target.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 41,
+    "title": "Global Debt at the Edge",
+    "tagline": "Where the stress will surface first.",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 42,
+    "title": "The Fed, the Treasury and the Bond Market",
+    "tagline": "A three-way tension.",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 43,
+    "title": "Japan’s Bond Market",
+    "tagline": "The anchor that may slip.",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 44,
+    "title": "The Gold Signal",
+    "tagline": "What central banks are telling us.",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 45,
+    "title": "Dollar Dominance Assessment",
+    "tagline": "Erosion, not collapse.",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 46,
+    "title": "The Sanctions Architecture",
+    "tagline": "Where coercion is wearing thin.",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 47,
+    "title": "Sovereign Wealth Fund Allocation",
+    "tagline": "Risk pricing in a war economy.",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 48,
+    "title": "Gulf Capital’s Next Moves",
+    "tagline": "Petrodollars seek patrons.",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 49,
+    "title": "AI Valuation Risk",
+    "tagline": "Concentration and contagion.",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 50,
+    "title": "Emerging-Market Debt Watch",
+    "tagline": "Who defaults next?",
+    "category": "Global Finance and Sovereign Capital"
+  },
+  {
+    "number": 51,
+    "title": "The AI Power Map",
+    "tagline": "Who leads, who depends.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 52,
+    "title": "Chip Controls: A Net Assessment",
+    "tagline": "Slowing the rival, helping the substitute?",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 53,
+    "title": "Semiconductor Risk Beyond Taiwan",
+    "tagline": "The hidden single points of failure.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 54,
+    "title": "The Cyber Threat Landscape",
+    "tagline": "State actors, proxies and criminals.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 55,
+    "title": "Military AI",
+    "tagline": "Decision speed and human control.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 56,
+    "title": "The Synthetic Media Threat",
+    "tagline": "Deepfakes and decision-making.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 57,
+    "title": "Space Warfare Readiness",
+    "tagline": "Satellites as targets.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 58,
+    "title": "The Quantum Timeline",
+    "tagline": "When encryption breaks.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 59,
+    "title": "Data-Centre Geopolitics",
+    "tagline": "Compute as strategic infrastructure.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 60,
+    "title": "Platforms and Sovereignty",
+    "tagline": "Technology firms as foreign-policy actors.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 61,
+    "title": "The Rare-Earth Supply Map",
+    "tagline": "From mine to magnet.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 62,
+    "title": "China’s Mineral Strategy",
+    "tagline": "Processing is the real power.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 63,
+    "title": "Africa’s Mineral Scramble",
+    "tagline": "Cobalt, lithium and copper.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 64,
+    "title": "The Lithium Triangle",
+    "tagline": "Resource nationalism meets capital.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 65,
+    "title": "The Deep-Sea Mining Brief",
+    "tagline": "The legal vacuum.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 66,
+    "title": "Pharmaceutical Dependence",
+    "tagline": "Where medicine is vulnerable.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 67,
+    "title": "Defence Industrial Capacity",
+    "tagline": "Production, not promises.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 68,
+    "title": "Fertilizer and Food Security",
+    "tagline": "Nitrogen as a weapon.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 69,
+    "title": "Port and Logistics Resilience",
+    "tagline": "The global choke points.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 70,
+    "title": "The Friend-Shoring Reality Check",
+    "tagline": "The cost of resilience.",
+    "category": "Critical Minerals and Supply Chains"
+  },
+  {
+    "number": 71,
+    "title": "The COP31 Brief",
+    "tagline": "What was agreed, what will be done.",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 72,
+    "title": "Water Security Hotspots",
+    "tagline": "Nile, Indus, Mekong, Tigris.",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 73,
+    "title": "Climate and Conflict Early Warning",
+    "tagline": "Where heat becomes violence.",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 74,
+    "title": "The Food Price Outlook",
+    "tagline": "Fuel, fertilizer and harvests.",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 75,
+    "title": "The Climate Migration Outlook",
+    "tagline": "People on the move.",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 76,
+    "title": "Insurance Market Stress",
+    "tagline": "The retreat from risk.",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 77,
+    "title": "Pandemic Preparedness Review",
+    "tagline": "Are we ready?",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 78,
+    "title": "Heat Risk for Cities",
+    "tagline": "The new urban hazard.",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 79,
+    "title": "Carbon Border Policy",
+    "tagline": "Trade and climate collide.",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 80,
+    "title": "Geoengineering Governance",
+    "tagline": "Who decides?",
+    "category": "Climate, Food, Water and Health"
+  },
+  {
+    "number": 81,
+    "title": "The Sudan Assessment",
+    "tagline": "A state at war with itself.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 82,
+    "title": "The Sahel Brief",
+    "tagline": "Juntas, jihadists and Russia.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 83,
+    "title": "Venezuela’s Transition",
+    "tagline": "Oil, factions and external powers.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 84,
+    "title": "Haiti’s Security Gamble",
+    "tagline": "Gangs versus a foreign force.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 85,
+    "title": "The Pakistan Risk Brief",
+    "tagline": "Economy, militancy and the border.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 86,
+    "title": "India-Pakistan Escalation",
+    "tagline": "The nuclear shadow.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 87,
+    "title": "Ethiopia and the Red Sea",
+    "tagline": "Ports, rivers and rivalry.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 88,
+    "title": "The Nigeria Security Brief",
+    "tagline": "Insecurity and the 2027 vote.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 89,
+    "title": "Central Asia’s Balance",
+    "tagline": "Russia, China and local elites.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 90,
+    "title": "Myanmar and Its Neighbours",
+    "tagline": "A fragmenting war.",
+    "category": "Regions, Fragile States and Flashpoints"
+  },
+  {
+    "number": 91,
+    "title": "The US After the Midterms",
+    "tagline": "Congress, trade and foreign policy.",
+    "category": "Power, Politics and Strategic Risk"
+  },
+  {
+    "number": 92,
+    "title": "America’s Hemispheric Strategy",
+    "tagline": "The Donroe Doctrine in practice.",
+    "category": "Power, Politics and Strategic Risk"
+  },
+  {
+    "number": 93,
+    "title": "Europe’s Political Fragmentation",
+    "tagline": "Populism, budgets and defence.",
+    "category": "Power, Politics and Strategic Risk"
+  },
+  {
+    "number": 94,
+    "title": "The Global South Question",
+    "tagline": "Courted, divided, hedging.",
+    "category": "Power, Politics and Strategic Risk"
+  },
+  {
+    "number": 95,
+    "title": "The BRICS Reality Check",
+    "tagline": "Expansion without strategy.",
+    "category": "Power, Politics and Strategic Risk"
+  },
+  {
+    "number": 96,
+    "title": "International Law Under Strain",
+    "tagline": "Rules without enforcers.",
+    "category": "Power, Politics and Strategic Risk"
+  },
+  {
+    "number": 97,
+    "title": "Leadership Succession Risk",
+    "tagline": "Ageing strongmen.",
+    "category": "Power, Politics and Strategic Risk"
+  },
+  {
+    "number": 98,
+    "title": "Organised Crime as a Strategic Threat",
+    "tagline": "Cartels, states and ports.",
+    "category": "Power, Politics and Strategic Risk"
+  },
+  {
+    "number": 99,
+    "title": "Boards and Geopolitical Risk",
+    "tagline": "A director’s early-warning system.",
+    "category": "Power, Politics and Strategic Risk"
+  },
+  {
+    "number": 100,
+    "title": "A New Security Architecture for a Fractured World",
+    "tagline": "The flagship assessment.",
+    "category": "Power, Politics and Strategic Risk"
+  }
+]

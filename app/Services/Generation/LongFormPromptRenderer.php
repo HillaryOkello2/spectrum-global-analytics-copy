@@ -92,6 +92,12 @@ class LongFormPromptRenderer
         $component = $topic->component;
 
         return [
+            // The house strapline, as a floor only. Every one of the
+            // client's topic lists carries a tagline per document — "use or
+            // improve", the essay prompt says — and putting the house one
+            // last would overwrite it on every topic, telling the model that
+            // the essay's tagline is the company's.
+            'TAGLINE' => 'A New Security Architecture for a Fractured World',
             ...($component->default_variables ?? []),
             ...($topic->variables ?? []),
             ...($component->fixed_variables ?? []),
@@ -103,9 +109,31 @@ class LongFormPromptRenderer
             'DATE' => $at->format('j F Y'),
             // The Close-Circuit Brief's own name for the same thing.
             'REFERENCE' => $documentRef,
-            'TAGLINE' => $component->fixed_variables['TAGLINE']
-                ?? 'A New Security Architecture for a Fractured World',
         ];
+    }
+
+    /**
+     * The product's own name, from the component's title template.
+     *
+     * Falls back to the topic's title, which is what an editor typed and is
+     * always a reasonable name. Never returns an unrendered template: a
+     * product called "{{TOPIC}}" is what the first live run produced.
+     */
+    public function renderTitle(Topic $topic, ?CarbonInterface $at = null): string
+    {
+        $template = $topic->component->title_template;
+
+        if (blank($template)) {
+            return $topic->title;
+        }
+
+        try {
+            $rendered = trim($this->render($template, $this->variablesFor($topic, '', $at)));
+        } catch (UnresolvedPromptPlaceholderException) {
+            return $topic->title;
+        }
+
+        return $rendered !== '' ? $rendered : $topic->title;
     }
 
     /**

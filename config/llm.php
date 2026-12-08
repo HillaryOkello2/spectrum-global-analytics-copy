@@ -208,6 +208,31 @@ return [
         'model' => env('LONGFORM_MODEL', 'claude-opus-5-5'),
 
         /*
+         * Which way we reach the model.
+         *
+         *   api          — the Messages API through the Anthropic SDK. Bills
+         *                  a Console balance. The real target.
+         *   claude-code  — shells out to the Claude Code CLI, which runs on
+         *                  a claude.ai subscription. No Console balance
+         *                  needed, and no cost per document; what it costs
+         *                  instead is the subscription's weekly allowance,
+         *                  plus the CLI's own system prompt on every call.
+         *
+         * The seam is one interface, so nothing above it changes.
+         */
+        'transport' => env('LONGFORM_TRANSPORT', 'api'),
+
+        // Where the CLI lives, when the transport is claude-code. A queue
+        // worker's PATH is rarely a login shell's.
+        'cli' => env('LONGFORM_CLI', 'claude'),
+
+        // A Claude Code config directory of its own, so generation runs on
+        // the work account's allowance rather than whoever is signed in on
+        // the machine. Sign in once with:
+        //   CLAUDE_CONFIG_DIR=/path/to/dir claude   then /login
+        'cli_config_dir' => env('LONGFORM_CLI_CONFIG_DIR'),
+
+        /*
          * Streaming is not optional at this size. The SDK requires it above
          * roughly 16k output tokens, because a non-streamed request of this
          * length outlives the HTTP timeout and is lost after it has been paid
@@ -280,6 +305,17 @@ return [
          * above that.
          */
         'timeout' => (int) env('LONGFORM_TIMEOUT', 1800),
+
+        /*
+         * How long a stage may keep asking to be run again.
+         *
+         * A pause for the subscription allowance is not a failed attempt, but
+         * the queue counts it as one, so a stage that waits out a five-hour
+         * window needs the clock rather than an attempt count to judge it.
+         * Wide enough for a book, which is thirty-odd calls across however
+         * many windows it takes.
+         */
+        'resume_window_hours' => (int) env('LONGFORM_RESUME_WINDOW_HOURS', 48),
 
         /*
          * List prices per million tokens, and per thousand searches. Kept in

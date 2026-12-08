@@ -20,7 +20,14 @@ class TopicVariableFiller
     /**
      * Slots that mean "what this edition is about", best match first.
      */
-    private const SUBJECT_KEYS = ['PRIMARY_TOPIC', 'DOCUMENT_TITLE', 'PROJECT_FILE'];
+    private const SUBJECT_KEYS = [
+        'PRIMARY_TOPIC', 'DOCUMENT_TITLE', 'PROJECT_FILE',
+        // The long-form products each call the subject something different.
+        // Without these the model would be asked to invent a title the
+        // editor had already typed, and the document would be about
+        // something nobody commissioned.
+        'TOPIC', 'BOOK_TOPIC', 'TITLE', 'BRIEF_TITLE', 'WHITE_PAPER_TITLE', 'EXERCISE_TITLE',
+    ];
 
     /**
      * What each known slot is, in the words the model needs to fill it.

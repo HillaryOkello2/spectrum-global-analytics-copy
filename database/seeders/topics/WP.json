@@ -1,0 +1,1102 @@
+[
+  {
+    "number": 1,
+    "title": "A Sustainable Fiscal Future: A White Paper on Stabilising the Federal Balance Sheet Amid High Interest Costs and Tariff Uncertainty",
+    "tagline": "Debt-service costs are crowding out discretionary priorities as bond markets reprice long-term US fiscal risk.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "United States",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Net interest outlays now rival defence spending as annual deficits persist near 6% of GDP, while an emergency-powers tariff regime adds legal and revenue uncertainty."
+    }
+  },
+  {
+    "number": 2,
+    "title": "Governing Artificial Intelligence in the Federation: A White Paper on National Standards and State Authority",
+    "tagline": "Frontier-model deployment is outpacing legislation while litigation over pre-emption advances.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "United States",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "A fast-growing patchwork of state AI laws is colliding with federal efforts to pre-empt them, leaving developers, deployers and courts without a stable national framework."
+    }
+  },
+  {
+    "number": 3,
+    "title": "Securing the True North: A White Paper on Arctic Sovereignty and Continental Defence Modernisation",
+    "tagline": "Rapid Arctic ice loss and a changing US security posture are compressing the window to fund and field credible northern capabilities.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Canada",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Canada has committed to NATO's higher spending target, yet NORAD modernisation, Arctic surveillance and northern infrastructure remain years behind the threat from Russian and Chinese activity and a shifting US posture."
+    }
+  },
+  {
+    "number": 4,
+    "title": "Saving Lives in British Columbia: A White Paper on Responding to the Toxic Drug Emergency",
+    "tagline": "An evolving drug supply and shifting federal–provincial policy leave the province without a settled model while deaths remain historically high.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "Canada (British Columbia)",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "Toxic-drug deaths in British Columbia have far exceeded 14,000 since the 2016 public health emergency, while the mix of decriminalisation, safer supply and treatment capacity remains contested."
+    }
+  },
+  {
+    "number": 5,
+    "title": "Justice by the People: A White Paper on Consolidating Judicial Reform and the Rule of Law",
+    "tagline": "The 2026 USMCA review has made judicial independence and legal certainty a live trade and investment issue.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Mexico",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "The 2025 popular election of judges, held with very low turnout, replaced much of the federal bench while impunity for violent crime remains extremely high and contract enforcement is a concern for investors."
+    }
+  },
+  {
+    "number": 6,
+    "title": "Mexico at the Border of Two Futures: A White Paper on Mass Returns, Remittance Dependence and Reintegration",
+    "tagline": "Returns are arriving faster than reception, labour-market and consular systems can absorb them.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "Mexico",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "Intensified US deportations and measures targeting remittances threaten flows worth more than 3% of GDP that sustain millions of households, notably in southern and central states."
+    }
+  },
+  {
+    "number": 7,
+    "title": "Self-Determination and Security in the Arctic: A White Paper on Greenland's Strategic Future",
+    "tagline": "Great-power attention has made Greenland the Arctic's most contested political asset before its constitutional status has been settled.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Greenland (Kingdom of Denmark)",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Greenland's government must manage sustained US pressure over sovereignty, Danish defence commitments and its own independence aspirations, while a very small population hosts critical minerals and early-warning infrastructure."
+    }
+  },
+  {
+    "number": 8,
+    "title": "A Resilient Power System for Puerto Rico: A White Paper on Grid Reform and Energy Security",
+    "tagline": "Each hurricane season and the unresolved status of the grid operator contracts raise the risk of another large-scale failure.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Puerto Rico",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Chronic outages, disputed private operator contracts and a fuel-import-dependent generation fleet leave the territory exposed to hurricanes and repeated island-wide blackouts."
+    }
+  },
+  {
+    "number": 9,
+    "title": "Restoring Institutional Integrity: A White Paper on Prosecutorial Independence and Anti-Corruption in Guatemala",
+    "tagline": "The 2026 handover of the Attorney General's office determines whether the 2023 democratic mandate can deliver before the 2027 election cycle.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Guatemala",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "Years in which the Attorney General's office was used against reformers have left the Arévalo government facing a captured justice sector and entrenched criminal networks."
+    }
+  },
+  {
+    "number": 10,
+    "title": "Securing Panama's Fiscal and Logistics Dividend: A White Paper on Pensions, the Mine Question and Port Sovereignty",
+    "tagline": "Rating-agency scrutiny and a thinner growth cushion force decisions on the mine, the deficit and port concessions.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Panama",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "The 2025 social-security overhaul triggered mass strikes, the Cobre Panamá mine closure removed a major source of revenue and growth, and canal-area port ownership is entangled in US–China rivalry."
+    }
+  },
+  {
+    "number": 11,
+    "title": "Building Back Resilient: A White Paper on Post-Hurricane Reconstruction and Climate Risk Financing in Jamaica",
+    "tagline": "Another hurricane season will arrive before reconstruction standards, financing and insurance terms are settled.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Jamaica",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Hurricane Melissa's catastrophic 2025 landfall tested the island's insurance, catastrophe-financing and fiscal buffers and left housing, agriculture and tourism assets needing large-scale rebuilding."
+    }
+  },
+  {
+    "number": 12,
+    "title": "Restoring the Haitian State: A White Paper on Security Stabilisation, Gang Suppression and Political Transition",
+    "tagline": "Without a credible security force and an electoral pathway, humanitarian collapse and regional spillover will continue.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Haiti",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Armed gangs control most of Port-au-Prince and have displaced more than a million people, while the UN-authorised Gang Suppression Force is still being assembled and the transitional political order has expired."
+    }
+  },
+  {
+    "number": 13,
+    "title": "A Managed Frontier: A White Paper on Migration Governance, Labour Supply and Cooperation with Haiti",
+    "tagline": "Haiti's collapse is pushing larger flows toward the border while enforcement is driving labour shortages and humanitarian criticism.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "Dominican Republic",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "Record deportations of Haitians and tighter border controls collide with construction, agriculture and tourism sectors that rely heavily on Haitian labour."
+    }
+  },
+  {
+    "number": 14,
+    "title": "Sustaining Solidarity in Health and Pensions: A White Paper on the Caja Costarricense de Seguro Social",
+    "tagline": "Rapid ageing is narrowing the window to reform contributions and service delivery before benefits or access must be cut.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "Costa Rica",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "Long specialist and surgical waiting lists and actuarial strain on the IVM pension fund threaten the CCSS, the backbone of universal coverage, as the population ages."
+    }
+  },
+  {
+    "number": 15,
+    "title": "Beyond Gas: A White Paper on Economic Diversification and Energy Revenue Security in Trinidad and Tobago",
+    "tagline": "Falling feedstock is idling petrochemical and LNG capacity while fiscal buffers thin.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Trinidad and Tobago",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Declining natural-gas output and uncertainty over cross-border gas projects are eroding the revenues that fund the state, while crime-driven emergency measures weigh on investor confidence."
+    }
+  },
+  {
+    "number": 16,
+    "title": "Keeping the Lights On: A White Paper on Energy Recovery and Grid Resilience in Cuba",
+    "tagline": "Blackouts are driving emigration and unrest while external fuel supplies are increasingly uncertain.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Cuba",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Repeated nationwide grid collapses, ageing thermal plants and fuel shortages, compounded by tightened US pressure on oil supply, are crippling households and production."
+    }
+  },
+  {
+    "number": 17,
+    "title": "Sustaining the Amazon Economy: A White Paper on Deforestation Control, Environmental Licensing and Climate Credibility",
+    "tagline": "EU deforestation rules and trade-deal ratification will test Brazil's credibility as the incoming administration sets its 2027 agenda.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Brazil",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Weakened environmental-licensing legislation, illegal mining and the push for new oil exploration near the Amazon mouth risk reversing recent deforestation gains and Brazil's post-COP30 commitments."
+    }
+  },
+  {
+    "number": 18,
+    "title": "Consolidating Stability: A White Paper on Reserve Accumulation, Disinflation and Sustainable Growth in Argentina",
+    "tagline": "Large hard-currency debt maturities in 2026–27 require credible return to international markets.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Argentina",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Disinflation and fiscal surpluses have been achieved under a managed exchange-rate band with thin net reserves, leaving external debt payments and investor confidence dependent on foreign support."
+    }
+  },
+  {
+    "number": 19,
+    "title": "Reforming Colombia's Health System: A White Paper on Insurer Solvency, Access and Financing",
+    "tagline": "A new administration took office in August 2026 and must stabilise financing before more insurers or hospitals fail.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "Colombia",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "Insolvent health insurers (EPS), delayed payments to hospitals and a stalled health reform have produced medicine shortages and rising out-of-pocket costs for millions of patients."
+    }
+  },
+  {
+    "number": 20,
+    "title": "Stabilising Peruvian Democracy: A White Paper on Executive–Legislative Relations and Institutional Reform",
+    "tagline": "A new government took office in July 2026 amid record public distrust of institutions.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Peru",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "Seven presidents between 2016 and 2025, extensive congressional removal powers and the return to a bicameral legislature have eroded policy continuity while organised crime infiltrates politics and extorts businesses."
+    }
+  },
+  {
+    "number": 21,
+    "title": "Skills for a Productive Chile: A White Paper on Higher-Education Financing and Workforce Training",
+    "tagline": "A new government's fiscal consolidation agenda makes the choice between debt relief and replacement financing imminent.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Chile",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "The CAE student-loan system has left a large cohort of graduates in default, while vocational training is poorly aligned with mining, energy and digital-sector demand."
+    }
+  },
+  {
+    "number": 22,
+    "title": "Reclaiming Public Security: A White Paper on Organised Crime, Prison Governance and the Role of the Armed Forces in Ecuador",
+    "tagline": "Violence persists under repeated states of emergency, requiring a durable strategy that does not rely on foreign installations.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Ecuador",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Ecuador's homicide rate has become one of Latin America's highest as transnational cartels exploit its ports and prisons, while voters rejected foreign bases and a constituent assembly in the November 2025 referendum."
+    }
+  },
+  {
+    "number": 23,
+    "title": "Restoring Macroeconomic Balance: A White Paper on Fuel Subsidies, Dollar Scarcity and Fiscal Reform in Bolivia",
+    "tagline": "Subsidy removal and external financing decisions must be sequenced carefully to avoid social unrest.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Bolivia",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Collapsing gas exports, a chronic dollar shortage and costly fuel subsidies have produced inflation, fuel queues and parallel exchange rates."
+    }
+  },
+  {
+    "number": 24,
+    "title": "Rebuilding the Republic: A White Paper on Institutional Reconstruction After Political Rupture in Venezuela",
+    "tagline": "The sequencing of elections, transitional justice and sanctions relief will determine whether the transition holds.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Venezuela",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "Following the removal of Nicolás Maduro in January 2026, the country must rebuild electoral, judicial and oil-sector institutions that decades of centralised rule hollowed out."
+    }
+  },
+  {
+    "number": 25,
+    "title": "Powering Paraguay's Sovereignty: A White Paper on the Itaipú Annex C Revision and Energy Value Capture",
+    "tagline": "Brazil–Paraguay talks are under deadline pressure from the treaty revision and surging regional power demand.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Paraguay",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Paraguay consumes only a minority of its share of Itaipú's output, and the renegotiation of Annex C will determine tariffs, revenue and its freedom to sell power on the market."
+    }
+  },
+  {
+    "number": 26,
+    "title": "Ageing Well in Uruguay: A White Paper on Demographic Decline, Pensions and Long-Term Care",
+    "tagline": "The pension and nascent national care systems need reform before the demographic shift hardens.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "Uruguay",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "Births have fallen by more than a third since 2015, leaving Latin America's oldest population with a shrinking workforce supporting rising pension and care costs."
+    }
+  },
+  {
+    "number": 27,
+    "title": "A Health Service Fit for the Future: A White Paper on Waiting Lists, Social Care and Workforce Sustainability",
+    "tagline": "Winter pressures and the shift to a neighbourhood-based care model require delivery reforms now.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "United Kingdom",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "NHS elective waiting lists remain above seven million while an underfunded adult social-care system and workforce shortages keep hospital beds occupied by patients ready for discharge."
+    }
+  },
+  {
+    "number": 28,
+    "title": "Restoring France's Public Finances: A White Paper on Deficit Reduction, Pension Sustainability and Political Stability",
+    "tagline": "The 2027 presidential cycle is shortening the window for consolidation as rating agencies and bond markets apply pressure.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "France",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "A deficit well above the EU's 3% limit, debt above 110% of GDP and repeated government collapses over budgets are raising borrowing costs."
+    }
+  },
+  {
+    "number": 29,
+    "title": "A Capable Bundeswehr: A White Paper on Rearmament, Personnel and Industrial Capacity",
+    "tagline": "Russia's pressure on NATO's eastern flank and doubts about US commitment are compressing delivery timelines.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Germany",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Germany is financing a major rearmament through relaxed debt-brake rules and a new military-service law, yet procurement bottlenecks and recruitment shortfalls limit the build-up toward NATO targets."
+    }
+  },
+  {
+    "number": 30,
+    "title": "A Home for Every Generation: A White Paper on Housing Affordability and Social Cohesion in Spain",
+    "tagline": "Housing is consistently citizens' top concern and is fuelling generational resentment and political polarisation.",
+    "category": "Social Cohesion, Housing & Culture",
+    "variables": {
+      "COUNTRY": "Spain",
+      "POLICY_DOMAIN": "Social Cohesion, Housing & Culture",
+      "CORE_PROBLEM": "Rents and prices have outpaced wages, shutting younger workers out of tenancy and ownership in major cities, while tourist lettings and a very small social-housing stock aggravate scarcity."
+    }
+  },
+  {
+    "number": 31,
+    "title": "Italy's Demographic Compact: A White Paper on Fertility, Labour Migration and Territorial Revitalisation",
+    "tagline": "Each year of record-low births erodes the working-age base needed to sustain pensions and health services.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "Italy",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "With fewer than 370,000 births in 2024 and a work-visa quota of nearly 500,000 entries planned for 2026–28, Italy faces a widening gap between labour needs and integration capacity."
+    }
+  },
+  {
+    "number": 32,
+    "title": "Connecting the Netherlands: A White Paper on Grid Congestion, Electrification and Industrial Competitiveness",
+    "tagline": "Connection waiting lists are stalling housing construction and industrial decarbonisation.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Netherlands",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Grid congestion across most provinces is blocking new housing, business connections and electrification because grid expansion lags demand."
+    }
+  },
+  {
+    "number": 33,
+    "title": "An Orderly and Open Portugal: A White Paper on Immigration, Integration and Administrative Capacity",
+    "tagline": "Backlogs and rule changes are creating legal uncertainty for hundreds of thousands of workers in sectors that rely on immigrant labour.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "Portugal",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "A rapid rise in the foreign-resident population, now roughly one in six inhabitants, has strained the immigration agency AIMA, producing backlogs, tighter nationality rules and housing pressure."
+    }
+  },
+  {
+    "number": 34,
+    "title": "Delivering Homes for Ireland: A White Paper on Housing Supply, Infrastructure and Social Inclusion",
+    "tagline": "The housing shortage is undermining competitiveness, labour attraction and public-service recruitment.",
+    "category": "Social Cohesion, Housing & Culture",
+    "variables": {
+      "COUNTRY": "Ireland",
+      "POLICY_DOMAIN": "Social Cohesion, Housing & Culture",
+      "CORE_PROBLEM": "Annual completions remain below estimated need as water, grid and planning constraints limit supply, pushing rents and homelessness to record levels."
+    }
+  },
+  {
+    "number": 35,
+    "title": "Restoring Safety: A White Paper on Gang Violence, Youth Recruitment and Rule-of-Law Resilience in Sweden",
+    "tagline": "After the 2026 election, durable cross-party consolidation of enforcement, integration and prevention is needed before gains reverse.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Sweden",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "Criminal networks recruit minors for shootings and bombings, giving Sweden one of Europe's highest rates of deadly gun violence per capita."
+    }
+  },
+  {
+    "number": 36,
+    "title": "Sustaining the Norwegian Model: A White Paper on Fiscal Rules, the Sovereign Wealth Fund and Energy Exports",
+    "tagline": "Defence, energy and ageing costs are all rising while European energy markets are unsettled.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Norway",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Pressure to spend more of the sovereign wealth fund's returns, high domestic power prices linked to European interconnectors and a maturing petroleum sector challenge the credibility of the fiscal rule."
+    }
+  },
+  {
+    "number": 37,
+    "title": "A Secure Kingdom: A White Paper on Hybrid Threats, Arctic Defence and Alliance Reliability",
+    "tagline": "Attacks on infrastructure and uncertainty about allies require rapid procurement and civil-defence upgrades.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Denmark",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Drone incursions over airports and military sites, Russian hybrid activity in the Baltic and US pressure over Greenland converge on a small defence establishment."
+    }
+  },
+  {
+    "number": 38,
+    "title": "Hardening Europe's Gateway: A White Paper on Port Security, Organised Crime and Judicial Capacity in Belgium",
+    "tagline": "Corruption among port workers and rising violence imperil trade integrity and public trust.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Belgium",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "The port of Antwerp-Bruges is one of Europe's main cocaine entry points, and criminal violence in Antwerp and Brussels is straining prosecutors, customs and police."
+    }
+  },
+  {
+    "number": 39,
+    "title": "Defending the Eastern Flank: A White Paper on the East Shield, Military Modernisation and National Resilience",
+    "tagline": "Airspace violations and sabotage show that the eastern front line is already active.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Poland",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Poland is spending close to 5% of GDP on defence and fortifying its borders against Belarusian hybrid pressure and Russian drone incursions, yet faces industrial, financing and manpower limits."
+    }
+  },
+  {
+    "number": 40,
+    "title": "Powering Ukraine: A White Paper on Energy Infrastructure Resilience and Reconstruction",
+    "tagline": "Winter is approaching while negotiations have not yet halted attacks on energy infrastructure.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Ukraine",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Systematic strikes have destroyed or damaged a large share of generation, gas production and distribution capacity, forcing a shift toward decentralised power."
+    }
+  },
+  {
+    "number": 41,
+    "title": "Restoring Fiscal Credibility: A White Paper on Deficit Correction and Competitiveness in Romania",
+    "tagline": "Investor scrutiny and the need to protect EU-fund absorption limit the time available to correct the deficit.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Romania",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Romania runs the EU's largest deficit relative to GDP, above 8%, under an excessive-deficit procedure, and consolidation is slowing growth while ratings sit near the investment-grade threshold."
+    }
+  },
+  {
+    "number": 42,
+    "title": "Rebuilding the Rule of Law: A White Paper on Institutional Reform and the Release of EU Funds in Hungary",
+    "tagline": "The new government's two-thirds majority and the Commission's conditions create a narrow window to restore checks and balances.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Hungary",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "After the April 2026 change of government, roughly €17 billion in EU funds frozen over rule-of-law concerns depends on reforms to the judiciary, prosecution and public procurement and on joining the European Public Prosecutor's Office."
+    }
+  },
+  {
+    "number": 43,
+    "title": "One Latvia: A White Paper on Language, Citizenship and Social Integration",
+    "tagline": "Hybrid threats and tighter rules heighten the risk of exclusion and mistrust unless integration is strengthened.",
+    "category": "Social Cohesion, Housing & Culture",
+    "variables": {
+      "COUNTRY": "Latvia",
+      "POLICY_DOMAIN": "Social Cohesion, Housing & Culture",
+      "CORE_PROBLEM": "A large Russian-speaking minority faces stricter language, citizenship and residence requirements amid security concerns about Moscow's influence."
+    }
+  },
+  {
+    "number": 44,
+    "title": "Managing Croatia's Labour Mobility: A White Paper on Emigration, Foreign Workers and Demographic Renewal",
+    "tagline": "Tourism and construction depend on imported labour while integration policy lags.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "Croatia",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "Years of emigration and low birth rates have created labour shortages that are being filled by record numbers of foreign workers, mostly from outside the EU."
+    }
+  },
+  {
+    "number": 45,
+    "title": "A Digitally Sovereign Estonia: A White Paper on AI in Schools and Government and Cyber Resilience",
+    "tagline": "AI adoption is outrunning safeguards on data protection and digital continuity.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "Estonia",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "Estonia is embedding AI across schools and state services while facing relentless Russian-linked cyber attacks and dependence on foreign cloud providers."
+    }
+  },
+  {
+    "number": 46,
+    "title": "Safeguarding the Information Space: A White Paper on Media Freedom, Disinformation and Digital Rights in Georgia",
+    "tagline": "EU accession progress is effectively frozen and information controls are tightening.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "Georgia",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "Foreign-agent and broadcasting laws restrict independent media and civil society while disinformation shapes public narratives about EU accession."
+    }
+  },
+  {
+    "number": 47,
+    "title": "Dialogue and Trust: A White Paper on Civic Participation, Accountability and Social Cohesion in Serbia",
+    "tagline": "Demands for accountability and early elections continue to divide the country.",
+    "category": "Social Cohesion, Housing & Culture",
+    "variables": {
+      "COUNTRY": "Serbia",
+      "POLICY_DOMAIN": "Social Cohesion, Housing & Culture",
+      "CORE_PROBLEM": "Mass student-led protests since the November 2024 Novi Sad station canopy collapse have exposed deep distrust of institutions and polarised society."
+    }
+  },
+  {
+    "number": 48,
+    "title": "A Secure and European Moldova: A White Paper on Energy Independence, Hybrid Threats and Accession",
+    "tagline": "Accession negotiations and winter energy security demand swift reform and supply diversification.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Moldova",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Moldova faces Russian interference, a Transnistrian energy standoff since Ukrainian gas transit ended, and pressure to meet EU accession benchmarks."
+    }
+  },
+  {
+    "number": 49,
+    "title": "Vision 2030 in an Era of Volatility: A White Paper on Fiscal Resilience and Economic Diversification",
+    "tagline": "Deficits and borrowing needs are rising as the regional security shock affects investor risk appetite.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Saudi Arabia",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "War-driven energy-market swings, uneven realised oil revenue and the capital intensity of giga-projects are forcing reprioritisation of spending and sovereign-fund allocations."
+    }
+  },
+  {
+    "number": 50,
+    "title": "A Trusted AI Hub: A White Paper on Compute Infrastructure, Chip Security and Data Governance in the UAE",
+    "tagline": "Large compute commitments are being made while regional strikes expose critical-infrastructure vulnerabilities.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "United Arab Emirates",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "The UAE is building gigawatt-scale AI capacity that depends on US chips and security assurances while managing technology-transfer risks and regional attack exposure."
+    }
+  },
+  {
+    "number": 51,
+    "title": "Protecting Qatar's Strategic Assets: A White Paper on Air Defence, LNG Security and Diplomatic Neutrality",
+    "tagline": "Recurrent threats to shipping and facilities raise the stakes for defence guarantees and investment.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Qatar",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Qatar supplies about a fifth of global LNG, sits beside the Strait of Hormuz and was itself targeted during the Iran conflict, exposing its export lifeline and its mediator role."
+    }
+  },
+  {
+    "number": 52,
+    "title": "Securing Water for Jordan: A White Paper on Scarcity, Desalination and Regional Cooperation",
+    "tagline": "Drought and delays to the national conveyor risk rationing and social tension.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Jordan",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "One of the world's most water-poor states depends on depleting aquifers and the Aqaba–Amman desalination project while refugee populations strain supply."
+    }
+  },
+  {
+    "number": 53,
+    "title": "Restoring State Authority: A White Paper on the Arms Monopoly, Reconstruction and Border Security in Lebanon",
+    "tagline": "Delay risks renewed war and blocks donor financing.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Lebanon",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "The cabinet's decision to place weapons under state control confronts Hezbollah's resistance and continuing Israeli strikes, with reconstruction needs estimated at about $11 billion."
+    }
+  },
+  {
+    "number": 54,
+    "title": "Stabilising Egypt's External Position: A White Paper on Debt Service, Foreign Exchange and Suez Revenues",
+    "tagline": "Regional instability and higher energy-import costs are adding to external financing needs.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Egypt",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Heavy external debt service, depressed Suez Canal receipts amid Red Sea insecurity and IMF programme conditionality are straining reserves and living standards."
+    }
+  },
+  {
+    "number": 55,
+    "title": "Education and Opportunity for a New Generation: A White Paper on Youth, Public Services and Fiscal Priorities in Morocco",
+    "tagline": "Youth disaffection persists as the country approaches the 2026 elections.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Morocco",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "The GenZ 212 protests of autumn 2025 contrasted large World Cup 2030 infrastructure spending with weak schools and hospitals and high youth unemployment."
+    }
+  },
+  {
+    "number": 56,
+    "title": "Judicial Independence and the Rule of Law in Tunisia: A White Paper on Institutional Reform",
+    "tagline": "Economic stress and IMF engagement depend on credible, predictable institutions.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Tunisia",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "Presidential control over the judiciary, mass judicial dismissals and prosecutions under Decree-Law 54 have eroded legal certainty and civic space."
+    }
+  },
+  {
+    "number": 57,
+    "title": "Shared Burden, Shared Society: A White Paper on Military Service, Social Cohesion and Civic Equality in Israel",
+    "tagline": "After years of conflict, the burden-sharing dispute threatens coalition stability and national solidarity.",
+    "category": "Social Cohesion, Housing & Culture",
+    "variables": {
+      "COUNTRY": "Israel",
+      "POLICY_DOMAIN": "Social Cohesion, Housing & Culture",
+      "CORE_PROBLEM": "The Supreme Court's ruling ending blanket Haredi exemptions from military service has provoked coalition crises amid wartime reservist fatigue."
+    }
+  },
+  {
+    "number": 58,
+    "title": "Securing Iraq's Waters and Power: A White Paper on Drought, Upstream Dams and Electricity Supply",
+    "tagline": "Summer heat and reduced flows trigger shortages and unrest.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Iraq",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "The Tigris and Euphrates are at historic lows owing to drought and upstream damming, while electricity supply depends on vulnerable external gas."
+    }
+  },
+  {
+    "number": 59,
+    "title": "Returning Home: A White Paper on Refugee Return, Reconstruction and Housing in Syria",
+    "tagline": "Return rates are exceeding reconstruction capacity and funding.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "Syria",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "More than a million refugees and roughly two million displaced people have returned since December 2024 to areas with shattered housing, services and unexploded ordnance."
+    }
+  },
+  {
+    "number": 60,
+    "title": "Skills for Omani Prosperity: A White Paper on Omanisation, Youth Employment and the Private Sector",
+    "tagline": "Fiscal consolidation limits public hiring as Vision 2040 milestones approach.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Oman",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "Young Omanis queue for scarce public jobs while private firms rely on expatriate labour and the skills system is mismatched to demand."
+    }
+  },
+  {
+    "number": 61,
+    "title": "Securing the Federation: A White Paper on Banditry, Insurgency and Community Protection in Nigeria",
+    "tagline": "Insecurity threatens farming seasons and the 2027 electoral calendar.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Nigeria",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Mass school abductions, banditry in the north-west and jihadist violence in the north-east and Middle Belt have outpaced a stretched army and police."
+    }
+  },
+  {
+    "number": 62,
+    "title": "Learning for Kenya's Future: A White Paper on the Competency-Based Curriculum and University Financing",
+    "tagline": "Infrastructure, teacher deployment and funding gaps risk disrupting the transition.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Kenya",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "The first Competency-Based Curriculum cohort enters senior school in 2026 while universities face shortfalls under the new funding model."
+    }
+  },
+  {
+    "number": 63,
+    "title": "Trust in Kenya's Digital State: A White Paper on Digital ID, Cybercrime Law and Data Protection",
+    "tagline": "Court challenges and protests are rising as public services move online.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "Kenya",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "The Maisha Namba digital ID rollout and amendments to the cybercrimes law have raised concerns about privacy, exclusion and free expression."
+    }
+  },
+  {
+    "number": 64,
+    "title": "Protecting South Africa's HIV Response: A White Paper on Health Financing After Donor Withdrawal",
+    "tagline": "Interruptions to treatment and prevention risk reversing hard-won gains.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "South Africa",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "The world's largest antiretroviral programme, serving more than five million people, faces funding gaps from US aid cuts while National Health Insurance implementation remains contested."
+    }
+  },
+  {
+    "number": 65,
+    "title": "Reclaiming Ghana's Waters: A White Paper on Illegal Gold Mining and Environmental Governance",
+    "tagline": "Turbidity peaks threaten urban water supply and cocoa-growing livelihoods.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Ghana",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Galamsey pollutes rivers that supply cities, forcing water-treatment shutdowns and degrading farmland and forests."
+    }
+  },
+  {
+    "number": 66,
+    "title": "Stabilising Ethiopia's Economy: A White Paper on Debt Restructuring, Exchange-Rate Reform and Inflation",
+    "tagline": "Fragile security and creditor negotiations limit the space for reform.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Ethiopia",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Following the 2024 birr float and an IMF programme, high inflation and an unfinished external-debt restructuring constrain growth."
+    }
+  },
+  {
+    "number": 67,
+    "title": "Debt Transparency and Recovery: A White Paper on Public Finance and Market Access for Senegal",
+    "tagline": "Looming debt-service obligations require a credible fiscal plan.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Senegal",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "The revelation of hidden liabilities pushed debt above 100% of GDP, interrupted IMF financing and raised borrowing costs."
+    }
+  },
+  {
+    "number": 68,
+    "title": "Investing in Angola's Youth: A White Paper on Education Quality and Skills for Diversification",
+    "tagline": "Fuel-subsidy reform and the 2025 unrest highlight cost-of-living pressures on young people.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Angola",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "A very young population faces overcrowded classrooms, teacher shortages and joblessness while oil dependence limits diversification."
+    }
+  },
+  {
+    "number": 69,
+    "title": "Powering Zambia: A White Paper on Hydropower Vulnerability and Energy Diversification",
+    "tagline": "Rainfall is unpredictable and planned copper expansion requires reliable power.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Zambia",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Droughts cut Kariba's output and caused prolonged load-shedding, exposing a mining- and agriculture-driven economy to climate risk."
+    }
+  },
+  {
+    "number": 70,
+    "title": "Peace and Prosperity in Cabo Delgado: A White Paper on Insurgency, LNG Investment and Community Resilience",
+    "tagline": "Restarting construction raises both the economic stakes and the vulnerability of the project.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Mozambique",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "An insurgency persists near major LNG projects as TotalEnergies resumes construction, tying revenue prospects to security."
+    }
+  },
+  {
+    "number": 71,
+    "title": "Planning Greater Abidjan: A White Paper on Urbanisation, Informal Settlements and Climate Risk",
+    "tagline": "Rainy-season floods and population growth demand integrated planning now.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "Côte d'Ivoire",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "Rapid growth, demolitions of informal neighbourhoods and recurrent flooding are overstretching the capital's infrastructure."
+    }
+  },
+  {
+    "number": 72,
+    "title": "Health Security in Conflict: A White Paper on Outbreak Response, Primary Care and Humanitarian Access in the DRC",
+    "tagline": "Fragile surveillance leaves outbreaks at risk of going undetected and spreading across borders.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "Democratic Republic of the Congo",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "Recurrent Ebola, mpox and cholera outbreaks collide with conflict-driven displacement in the east and cuts in international health funding."
+    }
+  },
+  {
+    "number": 73,
+    "title": "Clean Air for India's Cities: A White Paper on Pollution, Heat and Public Health",
+    "tagline": "Seasonal smog and extreme-heat events recur each year, driving mounting health costs.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "India",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Delhi-NCR and the Indo-Gangetic plain suffer severe winter pollution from crop-residue burning, vehicles and industry, compounded by rising heat stress."
+    }
+  },
+  {
+    "number": 74,
+    "title": "Responsible Data and AI Governance: A White Paper on Implementing the Digital Personal Data Protection Rules and AI Oversight",
+    "tagline": "Implementation deadlines and AI use in elections and finance make regulatory clarity pressing.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "India",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "The DPDP Rules notified in 2025 require phased compliance by businesses and the state, while deepfakes and AI misuse outpace regulation."
+    }
+  },
+  {
+    "number": 75,
+    "title": "Every Child in School: A White Paper on Out-of-School Children and Foundational Learning in Pakistan",
+    "tagline": "Climate shocks and fiscal limits are worsening dropout.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Pakistan",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "More than 25 million children are out of school, with girls and flood-affected regions most excluded."
+    }
+  },
+  {
+    "number": 76,
+    "title": "Water Security for Pakistan: A White Paper on the Indus Basin, Flood Resilience and Treaty Uncertainty",
+    "tagline": "Monsoon flooding and uncertainty over upstream flow management risk escalating bilateral tension.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Pakistan",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "India's suspension of the Indus Waters Treaty and recurrent catastrophic floods threaten the water supply of a largely agrarian economy."
+    }
+  },
+  {
+    "number": 77,
+    "title": "Reforming Bangladesh's Institutions: A White Paper on Electoral, Judicial and Police Reform After the 2024 Uprising",
+    "tagline": "The post-election government must deliver reforms and accountability or risk renewed unrest.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Bangladesh",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "A fragile political transition requires implementing the July Charter reforms to rebuild trust in the police, judiciary and electoral system."
+    }
+  },
+  {
+    "number": 78,
+    "title": "Recovering with Resilience: A White Paper on Debt Sustainability and Post-Cyclone Reconstruction in Sri Lanka",
+    "tagline": "Reconstruction financing must be balanced against revenue and debt targets.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Sri Lanka",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Cyclone Ditwah's devastation in late 2025 compounds fiscal constraints under the IMF programme and the post-default debt restructuring."
+    }
+  },
+  {
+    "number": 79,
+    "title": "Jobs and Voice for Nepal's Youth: A White Paper on Education, Employment and Migration",
+    "tagline": "The new government must show quick progress to avert renewed unrest.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Nepal",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "The September 2025 Gen Z protests that toppled the government reflected youth unemployment, mass labour emigration and corruption."
+    }
+  },
+  {
+    "number": 80,
+    "title": "Keeping Bhutan's Talent: A White Paper on Youth Emigration, Civil Service Reform and the Gelephu Mindfulness City",
+    "tagline": "Population losses and public-service gaps threaten delivery and the Gelephu project.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "Bhutan",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "Tens of thousands of working-age Bhutanese, many from the civil service, have left for Australia and elsewhere, creating skills shortages."
+    }
+  },
+  {
+    "number": 81,
+    "title": "Stabilising China's Growth Model: A White Paper on Local Government Debt, Property and Consumption in the 15th Five-Year Plan",
+    "tagline": "The first years of the 15th Five-Year Plan require a shift toward domestic demand amid external trade uncertainty.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "China",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Local-government debt, a protracted property downturn and weak consumption sustain deflationary pressure and strain bank balance sheets."
+    }
+  },
+  {
+    "number": 82,
+    "title": "Ageing with Dignity: A White Paper on Pensions, Elder Care and Fertility Support in China",
+    "tagline": "The working-age population is contracting every year.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "China",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "A shrinking and fast-ageing population is straining pension funds and elder-care provision despite new child-care subsidies."
+    }
+  },
+  {
+    "number": 83,
+    "title": "An Open and Orderly Japan: A White Paper on Foreign Workers, Labour Shortages and Social Integration",
+    "tagline": "Population decline and a polarised debate demand a coherent framework.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "Japan",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "Record numbers of foreign residents fill labour shortages while the government tightens residence policy amid public backlash."
+    }
+  },
+  {
+    "number": 84,
+    "title": "Responsible Innovation: A White Paper on Implementing the AI Basic Act",
+    "tagline": "Enforcement decrees and sector guidance are being finalised now.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "South Korea",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "The AI Basic Act entered into force in 2026 with obligations for high-impact AI, creating compliance uncertainty for firms and tension with US and EU approaches."
+    }
+  },
+  {
+    "number": 85,
+    "title": "Ageing Korea: A White Paper on Elderly Poverty, Pensions and Long-Term Care",
+    "tagline": "Pension reform and care demand are intensifying as the baby-boomer cohort retires.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "South Korea",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "Korea has become a super-aged society with the OECD's highest elderly relative poverty rate and a pension system with limited coverage."
+    }
+  },
+  {
+    "number": 86,
+    "title": "Indonesia's Just Energy Transition: A White Paper on Coal, Nickel and Forests",
+    "tagline": "Floods and forest-loss disasters are highlighting the costs of the current path.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Indonesia",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Coal-fired captive power for nickel smelters, deforestation and a stalled Just Energy Transition Partnership undermine decarbonisation while powering industrial ambitions."
+    }
+  },
+  {
+    "number": 87,
+    "title": "Skills for a High-Tech Vietnam: A White Paper on Vocational Training and Workforce Upgrading",
+    "tagline": "Semiconductor and electronics investments depend on rapid skills supply.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Vietnam",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "Foreign investment is moving up the value chain faster than the workforce, leaving shortages of engineers and technicians."
+    }
+  },
+  {
+    "number": 88,
+    "title": "Defending the Maritime Domain: A White Paper on the West Philippine Sea, Alliances and ASEAN Leadership in 2026",
+    "tagline": "Incidents are escalating during negotiations over a South China Sea code of conduct.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Philippines",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Chinese coast guard and maritime-militia pressure at Scarborough and Second Thomas Shoals tests the Philippines in its year as ASEAN chair."
+    }
+  },
+  {
+    "number": 89,
+    "title": "Learning Recovery for Thailand: A White Paper on Education Quality and Teacher Reform",
+    "tagline": "Falling birth rates are shrinking school-age cohorts, making quality reform urgent.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Thailand",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "Thai students lag in international assessments despite relatively high spending, and teachers are burdened by debt and administrative duties."
+    }
+  },
+  {
+    "number": 90,
+    "title": "Governing Malaysia's Data-Centre Boom: A White Paper on AI Infrastructure, Water, Power and Chip Transshipment",
+    "tagline": "Export-control compliance and resource limits require clear rules.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "Malaysia",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "Johor's data-centre surge is straining power and water supplies while Malaysia must police transshipment of US AI chips."
+    }
+  },
+  {
+    "number": 91,
+    "title": "Ageing in Singapore: A White Paper on Healthcare Costs, Long-Term Care and Healthy Longevity",
+    "tagline": "Insurance premiums and workforce limits demand reform.",
+    "category": "Health, Ageing & Social Care",
+    "variables": {
+      "COUNTRY": "Singapore",
+      "POLICY_DOMAIN": "Health, Ageing & Social Care",
+      "CORE_PROBLEM": "Around one in four residents will be 65 or older by 2030, driving healthcare costs and caregiver shortages."
+    }
+  },
+  {
+    "number": 92,
+    "title": "Pathways to Peace in Myanmar: A White Paper on Ceasefires, Humanitarian Access and Governance After the 2025–26 Elections",
+    "tagline": "Humanitarian needs and regional spillover are growing.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Myanmar",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "A civil war among the military, ethnic armed organisations and resistance forces continues, with scam centres and earthquake damage, despite staged elections."
+    }
+  },
+  {
+    "number": 93,
+    "title": "Peace and Connectivity: A White Paper on Normalisation with Azerbaijan and the Trans-Caucasus Route",
+    "tagline": "The window for connectivity projects and constitutional reform is time-limited.",
+    "category": "Security, Defence & Geopolitics",
+    "variables": {
+      "COUNTRY": "Armenia",
+      "POLICY_DOMAIN": "Security, Defence & Geopolitics",
+      "CORE_PROBLEM": "Armenia must implement the Washington-brokered peace framework and open transit routes while amending its constitution and managing Russian and Iranian concerns."
+    }
+  },
+  {
+    "number": 94,
+    "title": "Beyond Hydrocarbons: A White Paper on Fiscal Diversification and Green Energy Exports",
+    "tagline": "European demand and transit arrangements are shifting.",
+    "category": "Economic & Fiscal Policy",
+    "variables": {
+      "COUNTRY": "Azerbaijan",
+      "POLICY_DOMAIN": "Economic & Fiscal Policy",
+      "CORE_PROBLEM": "Declining oil output and reliance on gas exports and the state oil fund expose the budget to energy-market shifts."
+    }
+  },
+  {
+    "number": 95,
+    "title": "Kazakhstan's Digital State: A White Paper on AI Regulation, Data Governance and Crypto Infrastructure",
+    "tagline": "AI-law implementation and electricity shortages coincide.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "Kazakhstan",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "Rapid digitalisation, AI legislation and crypto mining are raising energy and governance concerns."
+    }
+  },
+  {
+    "number": 96,
+    "title": "Work for a Young Uzbekistan: A White Paper on Education, Labour Migration and Job Creation",
+    "tagline": "Russia's economic strain and migration restrictions threaten remittances.",
+    "category": "Education, Skills & Labour",
+    "variables": {
+      "COUNTRY": "Uzbekistan",
+      "POLICY_DOMAIN": "Education, Skills & Labour",
+      "CORE_PROBLEM": "A young and growing population depends on remittances from labour migration, mainly in Russia, while domestic job creation lags."
+    }
+  },
+  {
+    "number": 97,
+    "title": "Safe Online Lives: A White Paper on Implementing the Social Media Minimum Age and Online Safety",
+    "tagline": "Platform compliance and impacts are now under regulatory review.",
+    "category": "Digital Governance, AI & Data",
+    "variables": {
+      "COUNTRY": "Australia",
+      "POLICY_DOMAIN": "Digital Governance, AI & Data",
+      "CORE_PROBLEM": "The under-16 social media restrictions in force since 10 December 2025 face enforcement, age-assurance and displacement challenges."
+    }
+  },
+  {
+    "number": 98,
+    "title": "Keeping New Zealand's Talent: A White Paper on Emigration, Skills and Regional Productivity",
+    "tagline": "Labour-market weakness and the wage gap with Australia are accelerating departures.",
+    "category": "Migration, Demographics & Urbanisation",
+    "variables": {
+      "COUNTRY": "New Zealand",
+      "POLICY_DOMAIN": "Migration, Demographics & Urbanisation",
+      "CORE_PROBLEM": "Record citizen departures, largely to Australia, are eroding skills and the tax base."
+    }
+  },
+  {
+    "number": 99,
+    "title": "Moving to Safety: A White Paper on Climate Relocation and Coastal Resilience in Fiji",
+    "tagline": "Cyclone seasons and Pacific climate-finance gaps make planning urgent.",
+    "category": "Climate, Energy & Environment",
+    "variables": {
+      "COUNTRY": "Fiji",
+      "POLICY_DOMAIN": "Climate, Energy & Environment",
+      "CORE_PROBLEM": "Dozens of coastal communities are at risk from sea-level rise and cyclones and require planned relocation and funding."
+    }
+  },
+  {
+    "number": 100,
+    "title": "Peace and Order in Papua New Guinea: A White Paper on Tribal Violence, Policing and Justice Reform",
+    "tagline": "The 2027 election cycle and Bougainville's independence process raise the stakes.",
+    "category": "Justice, Governance & Institutional Reform",
+    "variables": {
+      "COUNTRY": "Papua New Guinea",
+      "POLICY_DOMAIN": "Justice, Governance & Institutional Reform",
+      "CORE_PROBLEM": "Highland tribal violence, including the 2024 Enga massacre, overwhelms police and courts."
+    }
+  }
+]

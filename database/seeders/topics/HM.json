@@ -1,0 +1,602 @@
+[
+  {
+    "number": 1,
+    "title": "Hormuz Reopening: The First 60 Days",
+    "tagline": "Reopening a strait is harder than closing it.",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 2,
+    "title": "The Ceasefire Collapses Again",
+    "tagline": "Talks end and strikes resume.",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 3,
+    "title": "The Blockade Endgame",
+    "tagline": "Lifting a siege without losing leverage.",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 4,
+    "title": "The Buried Stockpile",
+    "tagline": "Who controls the enriched uranium?",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 5,
+    "title": "The Gulf Under Fire",
+    "tagline": "When the guarantors become the targets.",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 6,
+    "title": "Pipeline Bypass Under Attack",
+    "tagline": "A single point of failure.",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 7,
+    "title": "Who Governs the Strait?",
+    "tagline": "Tolls, routes and sovereignty at sea.",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 8,
+    "title": "Lebanon Reignited",
+    "tagline": "The northern front opens in earnest.",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 9,
+    "title": "The Mediators’ Dilemma",
+    "tagline": "When the brokers are in the line of fire.",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 10,
+    "title": "Iraq Between Two Fires",
+    "tagline": "A state squeezed by Washington and Tehran.",
+    "category": "Gulf and Middle East Crisis Scenarios"
+  },
+  {
+    "number": 11,
+    "title": "The January 10 Cliff",
+    "tagline": "The truce expires and the tariffs return.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 12,
+    "title": "Taiwan Quarantine",
+    "tagline": "A blockade without a shot.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 13,
+    "title": "The Strait Collision",
+    "tagline": "The accident no one planned.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 14,
+    "title": "The Magnet Embargo",
+    "tagline": "The permit becomes a weapon.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 15,
+    "title": "Scarborough on the Brink",
+    "tagline": "A treaty ally rammed at sea.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 16,
+    "title": "The Seventh Test",
+    "tagline": "A nuclear test with a patron.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 17,
+    "title": "Japan Coerced",
+    "tagline": "Economic punishment meets collective defence.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 18,
+    "title": "The Fabs Go Dark",
+    "tagline": "The chip supply shock.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 19,
+    "title": "Himalayan Flare-Up",
+    "tagline": "The India-China thaw breaks.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 20,
+    "title": "ASEAN Forced to Choose",
+    "tagline": "A region split by two powers.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 21,
+    "title": "Peace on Paper",
+    "tagline": "A ceasefire signed, a war continuing.",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 22,
+    "title": "The Violation Spiral",
+    "tagline": "Who fired first?",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 23,
+    "title": "Article 5 Test",
+    "tagline": "A drone becomes a casus belli.",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 24,
+    "title": "The Baltic Sabotage",
+    "tagline": "Cutting Europe’s lifelines.",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 25,
+    "title": "The Frozen Assets Showdown",
+    "tagline": "Seize or settle.",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 26,
+    "title": "The Suwałki Squeeze",
+    "tagline": "A corridor under pressure.",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 27,
+    "title": "Winter as a Weapon",
+    "tagline": "Moldova’s energy cut-off.",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 28,
+    "title": "The Transatlantic Rift",
+    "tagline": "An alliance without America?",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 29,
+    "title": "Europe Mobilises",
+    "tagline": "The 90-day munitions emergency.",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 30,
+    "title": "After Putin",
+    "tagline": "A Kremlin succession crisis.",
+    "category": "Russia, Ukraine and European Security"
+  },
+  {
+    "number": 31,
+    "title": "Oil at $150",
+    "tagline": "The price spiral.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 32,
+    "title": "Burning the Buffers",
+    "tagline": "Strategic reserves exhausted.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 33,
+    "title": "The LNG Winter",
+    "tagline": "Gas runs short.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 34,
+    "title": "The Red Sea Closes Again",
+    "tagline": "The Houthi blockade.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 35,
+    "title": "Malacca Closure",
+    "tagline": "Asia’s windpipe.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 36,
+    "title": "Two Canals, One Crisis",
+    "tagline": "Suez and Panama fail together.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 37,
+    "title": "Ghost Tankers Seized",
+    "tagline": "The shadow fleet confrontation.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 38,
+    "title": "The Reactor Incident",
+    "tagline": "Radiological alarm.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 39,
+    "title": "The Continental Blackout",
+    "tagline": "Grids under attack.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 40,
+    "title": "Arctic Standoff",
+    "tagline": "The Northern Sea Route and Greenland basing.",
+    "category": "Energy, Chokepoints and Maritime Strategy"
+  },
+  {
+    "number": 41,
+    "title": "The Failed Auction",
+    "tagline": "The bond vigilantes strike.",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 42,
+    "title": "Japan’s Yield Shock",
+    "tagline": "The curve snaps.",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 43,
+    "title": "Sovereign Default Cascade",
+    "tagline": "The emerging-market domino.",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 44,
+    "title": "The Dollar Squeeze",
+    "tagline": "Offshore liquidity vanishes.",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 45,
+    "title": "Secondary Sanctions at Scale",
+    "tagline": "Targeting the banks.",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 46,
+    "title": "The Reserve Rupture",
+    "tagline": "A rush to gold.",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 47,
+    "title": "The AI Equity Crash",
+    "tagline": "The bubble bursts.",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 48,
+    "title": "The Sovereign Fund Liquidity Test",
+    "tagline": "Where do the giants sell?",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 49,
+    "title": "Tariff Cascade",
+    "tagline": "Trade war 2.0.",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 50,
+    "title": "The Digital Bank Run",
+    "tagline": "Panic at the speed of social media.",
+    "category": "Global Finance, Debt and Market Shocks"
+  },
+  {
+    "number": 51,
+    "title": "Lights Out",
+    "tagline": "Infrastructure cyber-attack.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 52,
+    "title": "The Payments Blackout",
+    "tagline": "The financial plumbing fails.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 53,
+    "title": "The Rogue Agent",
+    "tagline": "When the model acts alone.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 54,
+    "title": "The Deepfake Order",
+    "tagline": "Which video is real?",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 55,
+    "title": "Orbit Contested",
+    "tagline": "Satellites under attack.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 56,
+    "title": "The Quantum Announcement",
+    "tagline": "Encryption broken.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 57,
+    "title": "The Compute Cut-Off",
+    "tagline": "Chip export controls expand.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 58,
+    "title": "Data Centres in the Crosshairs",
+    "tagline": "AI infrastructure as a target.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 59,
+    "title": "Ransomware on a State",
+    "tagline": "National paralysis.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 60,
+    "title": "The Swarm",
+    "tagline": "Autonomous escalation.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 61,
+    "title": "The Magnet Famine",
+    "tagline": "Factories stop.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 62,
+    "title": "Cobalt in Crisis",
+    "tagline": "The Congo’s mines contested.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 63,
+    "title": "The Small Metals Cut-Off",
+    "tagline": "Gallium and germanium.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 64,
+    "title": "The Copper Gap",
+    "tagline": "Electrification stalls.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 65,
+    "title": "The Medicine Shortage",
+    "tagline": "Antibiotics vanish.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 66,
+    "title": "Fertilizer Embargo",
+    "tagline": "A harvest at risk.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 67,
+    "title": "Seabed Standoff",
+    "tagline": "Deep-sea mining claims.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 68,
+    "title": "Empty Magazines",
+    "tagline": "The munitions shortage.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 69,
+    "title": "The Ports Stop",
+    "tagline": "Logistics paralysis.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 70,
+    "title": "Transshipment Shock",
+    "tagline": "Supply chains rerouted overnight.",
+    "category": "Critical Minerals and Supply Chain Shocks"
+  },
+  {
+    "number": 71,
+    "title": "Fifty-Degree City",
+    "tagline": "The megacity heatwave.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 72,
+    "title": "The Grain Failure",
+    "tagline": "Simultaneous harvest losses.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 73,
+    "title": "The Nile Standoff",
+    "tagline": "Water as a casus belli.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 74,
+    "title": "The Indus Squeeze",
+    "tagline": "Water weaponised.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 75,
+    "title": "Outbreak",
+    "tagline": "A novel pathogen.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 76,
+    "title": "The Mega-Hurricane Season",
+    "tagline": "The insurance breaking point.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 77,
+    "title": "The Displaced Millions",
+    "tagline": "Climate migration at the border.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 78,
+    "title": "Smoke Across the Continent",
+    "tagline": "The wildfire emergency.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 79,
+    "title": "The Glacial Flood",
+    "tagline": "Himalayan outburst.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 80,
+    "title": "The Unilateral Thermostat",
+    "tagline": "Geoengineering without consent.",
+    "category": "Climate, Food, Water and Health Emergencies"
+  },
+  {
+    "number": 81,
+    "title": "Sudan Spills Over",
+    "tagline": "Famine and fractured borders.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 82,
+    "title": "The Sahel Domino",
+    "tagline": "The coup belt widens.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 83,
+    "title": "Haiti: The Force Under Fire",
+    "tagline": "Peacekeepers in a failed state.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 84,
+    "title": "Venezuela Unravels",
+    "tagline": "Transition under strain.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 85,
+    "title": "Nigeria Fractures",
+    "tagline": "Africa’s giant under stress.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 86,
+    "title": "Pakistan at the Brink",
+    "tagline": "A nuclear state in crisis.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 87,
+    "title": "Red Sea War",
+    "tagline": "Ethiopia and Eritrea.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 88,
+    "title": "Cuba Goes Dark",
+    "tagline": "Collapse and exodus.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 89,
+    "title": "Myanmar Implodes",
+    "tagline": "Refugees and scam states.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 90,
+    "title": "Central Asia Erupts",
+    "tagline": "The contested heartland.",
+    "category": "Regional Collapse and Fragile States"
+  },
+  {
+    "number": 91,
+    "title": "The Boardroom Under Sanctions",
+    "tagline": "Compliance at the speed of crisis.",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  },
+  {
+    "number": 92,
+    "title": "The Evacuation",
+    "tagline": "Executives in a war zone.",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  },
+  {
+    "number": 93,
+    "title": "The Frozen Fund",
+    "tagline": "A sovereign investor’s asset freeze.",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  },
+  {
+    "number": 94,
+    "title": "The Closed Corridor",
+    "tagline": "Aid under fire.",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  },
+  {
+    "number": 95,
+    "title": "The Veto Crisis",
+    "tagline": "The Security Council deadlocked.",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  },
+  {
+    "number": 96,
+    "title": "The Summit That Fails",
+    "tagline": "The G20 collapses.",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  },
+  {
+    "number": 97,
+    "title": "The Missing Leader",
+    "tagline": "Who commands?",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  },
+  {
+    "number": 98,
+    "title": "The Contested Election",
+    "tagline": "A disputed result in a pivotal state.",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  },
+  {
+    "number": 99,
+    "title": "Everything at Once",
+    "tagline": "The convergence crisis.",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  },
+  {
+    "number": 100,
+    "title": "A New Security Architecture for a Fractured World",
+    "tagline": "The capstone simulation.",
+    "category": "Governance, Institutions and Leadership Under Crisis"
+  }
+]

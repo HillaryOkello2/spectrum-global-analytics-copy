@@ -21,7 +21,7 @@ function blueprintJson(array $overrides = []): string
         'claim' => 'A structural claim.',
         'evidence' => 'The evidence for it.',
         'decision_lens' => 'What a minister does about it.',
-        'word_target' => 6000,
+        'words' => 6000,
     ])->all();
 
     $sources = collect(range(1, 25))->map(fn (int $n) => [
@@ -57,7 +57,7 @@ it('approves a plan that holds together', function (): void {
 
 it('refuses a plan with too few chapters', function (): void {
     $result = app(BlueprintApprover::class)->check(blueprintStage(blueprintJson([
-        'chapters' => [['title' => 'One', 'claim' => 'c', 'evidence' => 'e', 'decision_lens' => 'd', 'word_target' => 6000]],
+        'chapters' => [['title' => 'One', 'claim' => 'c', 'evidence' => 'e', 'decision_lens' => 'd', 'words' => 6000]],
     ])));
 
     expect($result['approved'])->toBeFalse()
@@ -67,7 +67,7 @@ it('refuses a plan with too few chapters', function (): void {
 it('refuses a chapter with nothing to write from', function (): void {
     $chapters = collect(range(1, 14))->map(fn (int $n) => [
         'title' => "Chapter {$n}", 'claim' => 'A claim.', 'evidence' => 'Evidence.',
-        'decision_lens' => $n === 3 ? null : 'A lens.', 'word_target' => 6000,
+        'decision_lens' => $n === 3 ? null : 'A lens.', 'words' => 6000,
     ])->all();
 
     $result = app(BlueprintApprover::class)->check(blueprintStage(blueprintJson(['chapters' => $chapters])));
@@ -162,4 +162,23 @@ it('sends a bad plan back rather than building chapters on it', function (): voi
 
     expect($task->stages()->ofKind(StageKey::Chapter)->count())->toBe(0)
         ->and($blueprint->refresh()->error)->toContain('REVISE');
+});
+
+/**
+ * The checker's field names must be the prompt's JSON schema, not the prose
+ * describing it. The first live book failed every chapter of a blueprint the
+ * model had written exactly as asked, because the schema says `words` and
+ * the checker demanded `word_target`.
+ */
+it('accepts the field names the prompt actually asks for', function (): void {
+    $chapters = collect(range(1, 14))->map(fn (int $n) => [
+        'number' => $n, 'part' => 'I', 'title' => "Chapter {$n}",
+        'claim' => 'A claim.', 'evidence' => 'Evidence.',
+        'decision_lens' => 'A lens.', 'words' => 6000,   // the schema's spelling
+    ])->all();
+
+    $result = app(BlueprintApprover::class)->check(blueprintStage(blueprintJson(['chapters' => $chapters])));
+
+    expect($result['approved'])->toBeTrue()
+        ->and($result['problems'])->toBe([]);
 });

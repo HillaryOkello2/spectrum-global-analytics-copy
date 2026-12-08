@@ -31,6 +31,20 @@ class BlueprintApprover
     public const MIN_SOURCES = 25;
 
     /**
+     * What every chapter must carry, keyed by the prompt's JSON field name
+     * with any other spelling the model might reasonably use.
+     *
+     * @var array<string, array<int, string>>
+     */
+    private const REQUIRED_CHAPTER_FIELDS = [
+        'title' => [],
+        'claim' => [],
+        'evidence' => [],
+        'decision_lens' => ['decisionLens', 'decision lens'],
+        'words' => ['word_target', 'wordTarget', 'word_count'],
+    ];
+
+    /**
      * Probabilities are written by a model and rounded by a human
      * convention; 99% and 101% are the same plan as 100%.
      */
@@ -105,9 +119,16 @@ class BlueprintApprover
                 continue;
             }
 
-            // Each of these is something a chapter cannot be written without.
-            foreach (['title', 'claim', 'evidence', 'decision_lens', 'word_target'] as $field) {
-                if (blank($chapter[$field] ?? null)) {
+            // Each of these is something a chapter cannot be written
+            // without. The names are the prompt's own JSON schema, not the
+            // prose describing it: the schema says `words`, the prose said
+            // "word target", and demanding the latter failed every chapter
+            // of a blueprint the model had written exactly as asked.
+            foreach (self::REQUIRED_CHAPTER_FIELDS as $field => $aliases) {
+                $present = collect([$field, ...$aliases])
+                    ->contains(fn (string $key) => filled($chapter[$key] ?? null));
+
+                if (! $present) {
                     $problems[] = "Chapter {$number} has no {$field}.";
                 }
             }

@@ -10,6 +10,7 @@ use App\Jobs\RunGenerationStageJob;
 use App\Models\Component;
 use App\Models\GenerationStage;
 use App\Models\Topic;
+use App\Services\Generation\DocumentFormatter;
 use App\Services\Generation\GenerationPipeline;
 use App\Services\Generation\StagePlanner;
 use App\Services\Generation\StageRunner;
@@ -96,7 +97,12 @@ it('writes a document and puts it on the proofreading board', function (): void 
     $next = app(StageRunner::class)->run($stage);
 
     expect($stage->refresh()->status)->toBe(StageStatus::Done)
-        ->and($next->key)->toBe(StageKey::Assemble);
+        // The audit comes between, always: a document must not be finished
+        // without having been checked.
+        ->and($next->key)->toBe(StageKey::Audit);
+
+    $next = app(StageRunner::class)->run($next);
+    expect($next->key)->toBe(StageKey::Assemble);
 
     app(StageRunner::class)->run($next);
 
@@ -136,7 +142,12 @@ it('never runs a finished stage again', function (): void {
 });
 
 it('stops a document that has spent its ceiling', function (): void {
-    config(['llm.longform.pricing.output_per_mtok' => 20.0, 'longform.cost_limits_usd' => ['EY' => 0.01]]);
+    config([
+        // The ceiling guards money, so it only applies on the billed route.
+        'llm.longform.transport' => 'api',
+        'llm.longform.pricing.output_per_mtok' => 20.0,
+        'longform.cost_limits_usd' => ['EY' => 0.01],
+    ]);
 
     fakeModel((new FakeLongFormTransport)->queue(
         FakeLongFormTransport::reply('An expensive essay.', outputTokens: 1_000_000),
@@ -174,8 +185,10 @@ it('applies the portal output rules before storing the body', function (): void 
     ));
 
     $task = app(GenerationPipeline::class)->queueTopic(essayTopic());
+
     $next = app(StageRunner::class)->run($task->stages()->ofKind(StageKey::Draft)->sole());
-    app(StageRunner::class)->run($next);
+    $next = app(StageRunner::class)->run($next);   // audit
+    app(StageRunner::class)->run($next);           // assemble
 
     $body = $task->refresh()->product->body;
 
@@ -258,4 +271,113 @@ it('leaves a stage a live worker is still running alone', function (): void {
     $draft->update(['status' => StageStatus::Running, 'started_at' => now()]);
 
     expect(app(StageRunner::class)->resumable($task, 1800)?->is($draft))->not->toBeTrue();
+});
+
+/**
+ * The audit must run before assembly, or a document is finished and put on
+ * the board without ever having been checked.
+ *
+ * This failed in the first live run: `sortBy` was given an array of bare
+ * closures, which it reads as a multi-column spec of a different shape, so
+ * the stages came back in neither order.
+ */
+it('audits before it assembles', function (): void {
+    $task = app(GenerationPipeline::class)->queueTopic(essayTopic());
+    $task->stages()->ofKind(StageKey::Draft)->sole()->update(['status' => StageStatus::Done, 'output' => 'A draft.']);
+
+    expect(app(StagePlanner::class)->nextFor($task->refresh())->key)->toBe(StageKey::Audit);
+});
+
+it('keeps the audit report and the abstract out of the published body', function (): void {
+    // Both arrive inside the same reply as the document. The first live run
+    // published the audit heading straight into the essay.
+    $written = "## Overview\n\nThe essay body.\n\n"
+        ."## PUBLIC ABSTRACT (NOT PART OF BODY)\n\nA hundred and forty words of plain prose.\n\n"
+        ."## AUDIT REPORT (NOT FOR PUBLICATION)\n\nPRIORITY 1: nothing found.";
+
+    $split = app(DocumentFormatter::class)->split($written);
+
+    expect($split['body'])->toContain('The essay body.')
+        ->not->toContain('AUDIT REPORT')
+        ->not->toContain('PUBLIC ABSTRACT')
+        ->and($split['abstract'])->toBe('A hundred and forty words of plain prose.')
+        ->and($split['auditReport'])->toContain('PRIORITY 1');
+});
+
+it('does not stop a document that is costing nothing', function (): void {
+    // On the subscription the recorded figure is what the same tokens would
+    // have cost on the API, kept for comparison. Enforcing a ceiling against
+    // it would halt a book around chapter ten for spending no money at all.
+    config([
+        'llm.longform.transport' => 'claude-code',
+        'llm.longform.pricing.output_per_mtok' => 20.0,
+        'longform.cost_limits_usd' => ['EY' => 0.01],
+    ]);
+
+    fakeModel((new FakeLongFormTransport)->queue(
+        FakeLongFormTransport::reply('A long essay.', outputTokens: 1_000_000),
+    ));
+
+    $task = app(GenerationPipeline::class)->queueTopic(essayTopic());
+    app(StageRunner::class)->run($task->stages()->ofKind(StageKey::Draft)->sole());
+
+    expect($task->stages()->ofKind(StageKey::Draft)->sole()->status)->toBe(StageStatus::Done)
+        // Still recorded, so the two routes stay comparable.
+        ->and((float) $task->refresh()->cost_usd)->toBeGreaterThan(0.01);
+});
+
+/**
+ * The queue counts a pause for the subscription allowance as a failed
+ * attempt. A book pauses every four or five chapters, so a stage that waits
+ * out a five-hour window must be judged by the clock, not by an attempt
+ * count — otherwise the second half of every book fails with "attempted too
+ * many times" and takes the whole document with it.
+ */
+it('lets a stage wait out the allowance without burning its only attempt', function (): void {
+    config(['llm.longform.resume_window_hours' => 48]);
+
+    $stage = GenerationStage::factory()->create(['key' => StageKey::Chapter, 'sequence' => 8]);
+    $job = new RunGenerationStageJob($stage);
+
+    expect($job->tries)->toBe(1)
+        // Beyond any single window, and beyond the longest book we have run.
+        ->and($job->retryUntil()->getTimestamp())->toBeGreaterThan(now()->addHours(47)->getTimestamp());
+});
+
+it('releases a stage the allowance stopped, rather than failing the document', function (): void {
+    fakeModel((new FakeLongFormTransport)->willThrow(
+        LongFormStageException::unavailable('The subscription allowance is spent.', 6060)
+    ));
+
+    $task = app(GenerationPipeline::class)->queueTopic(essayTopic());
+    $stage = $task->stages()->ofKind(StageKey::Draft)->sole();
+
+    $job = (new RunGenerationStageJob($stage))->withFakeQueueInteractions();
+    $job->handle(app(StageRunner::class));
+
+    $job->assertReleased(6060);
+    expect($task->refresh()->status)->not->toBe(TaskStatus::Failed);
+});
+
+/**
+ * The flip side of judging by the clock: a real crash must still end the
+ * document on its first attempt, or the retry window hands it back every few
+ * minutes for two days.
+ */
+it('ends the document on a crash instead of retrying it for two days', function (): void {
+    fakeModel((new FakeLongFormTransport)->willThrow(new RuntimeException('Disk full.')));
+
+    $task = app(GenerationPipeline::class)->queueTopic(essayTopic());
+    $stage = $task->stages()->ofKind(StageKey::Draft)->sole();
+
+    $job = (new RunGenerationStageJob($stage))->withFakeQueueInteractions();
+    $job->handle(app(StageRunner::class));
+
+    // Failed rather than released: nothing hands it back. The queue then
+    // calls the job's own failed() hook, which ends the document.
+    $job->assertFailed();
+
+    $job->failed(new RuntimeException('Disk full.'));
+
+    expect($task->refresh()->status)->toBe(TaskStatus::Failed);
 });

@@ -24,16 +24,27 @@ class LongFormPromptPack
      * copied onto every task, so a complaint about a document can be traced
      * to the prompt that wrote it.
      */
-    public const VERSION = 'v2-2026-12';
+    public const VERSION = 'v2.1-2026-12';
 
     /**
      * Per component: the editorial slots a topic supplies, the values it does
      * not have to, and what a script checks afterwards.
      *
-     * The word ranges and table minimums are the client's own specification.
-     * They are checked by script rather than asked of the model because
-     * asking did not work: chapters told to carry three to nine tables came
-     * back with between zero and three.
+     * The word ranges are the client's own, taken from the "Output length"
+     * line of each prompt in their library — not derived from the target
+     * variable. That distinction cost a document: the essay range was first
+     * set to the target plus or minus ten per cent (4,050–4,950), while the
+     * client specifies 4,000–6,000, so a perfectly good 5,277-word essay was
+     * reported as too long.
+     *
+     * The targets sit near the top of each range rather than at the example
+     * value in the library. A model told "about 4,500 words" writes about
+     * 4,500 words — it obeys the number it is given, and the number it was
+     * given was the bottom of what the client wanted.
+     *
+     * Table minimums are checked by script rather than asked of the model
+     * because asking did not work: chapters told to carry three to nine
+     * tables came back with between zero and three.
      *
      * @var array<string, array<string, mixed>>
      */
@@ -42,9 +53,10 @@ class LongFormPromptPack
             'workflow' => Workflow::Single,
             'subject' => 'TOPIC',
             'variables' => ['TOPIC', 'DOMAIN', 'PRIMARY_READER'],
-            'defaults' => ['WORD_COUNT' => '4500', 'THESIS_ANGLE' => 'none given'],
+            'defaults' => ['WORD_COUNT' => '5500', 'THESIS_ANGLE' => 'none given'],
             'rules' => [
-                'min_words' => 4050, 'max_words' => 4950, 'min_tables' => 1,
+                // 4,000–6,000 words, about 10–14 pages.
+                'min_words' => 4000, 'max_words' => 6000, 'min_tables' => 1,
                 'must_contain' => ['thesis', 'objection', 'indicator'],
             ],
         ],
@@ -52,11 +64,13 @@ class LongFormPromptPack
             'workflow' => Workflow::Book,
             'subject' => 'BOOK_TOPIC',
             'variables' => ['BOOK_TOPIC', 'CORE_QUESTION', 'READER'],
-            'defaults' => ['CHAPTERS' => '14', 'WORDS_PER_CHAPTER' => '6000'],
+            'defaults' => ['CHAPTERS' => '14', 'WORDS_PER_CHAPTER' => '6500'],
             // A book is measured per chapter, not as one total: ninety
             // thousand words that are all chapter one is not a book.
             'rules' => [
-                'min_tables' => 3, 'words_per_chapter' => 6000, 'chapter_tolerance' => 0.15,
+                // 70,000–100,000 words in all; 14 chapters of 6,500 lands at 91,000.
+                'min_words' => 70000, 'max_words' => 100000,
+                'min_tables' => 3, 'words_per_chapter' => 6500, 'chapter_tolerance' => 0.15,
                 'must_contain' => ['decision', 'source'],
             ],
         ],
@@ -64,8 +78,9 @@ class LongFormPromptPack
             'workflow' => Workflow::Single,
             'subject' => 'TITLE',
             'variables' => ['TITLE', 'RESEARCH_QUESTION', 'DOMAIN', 'METHOD_PREFERENCE'],
-            'defaults' => ['LENGTH' => '10000'],
+            'defaults' => ['LENGTH' => '12000'],
             'rules' => [
+                // 8,000–14,000 words, 15–40 pages.
                 'min_words' => 8000, 'max_words' => 14000, 'min_tables' => 4,
                 'must_contain' => ['ACH', 'robustness', 'scenario', 'references'],
             ],
@@ -76,6 +91,7 @@ class LongFormPromptPack
             'variables' => ['BRIEF_TITLE', 'KEY_QUESTION', 'CATEGORY', 'READERS'],
             'defaults' => ['HORIZON' => '90 days'],
             'rules' => [
+                // 3,500–5,500 words, 8–12 pages including tables.
                 'min_words' => 3500, 'max_words' => 5500, 'min_tables' => 5,
                 'must_contain' => ['key judgment', 'timeline', 'red team'],
             ],
@@ -89,6 +105,7 @@ class LongFormPromptPack
             ],
             'defaults' => [],
             'rules' => [
+                // 12,000–18,000 words, 30–45 pages, produced in parts.
                 'min_words' => 12000, 'max_words' => 18000, 'min_tables' => 5,
                 'must_contain' => ['options', 'cost', 'roadmap', 'risk register', 'KPI'],
             ],
@@ -99,6 +116,7 @@ class LongFormPromptPack
             'variables' => ['EXERCISE_TITLE', 'SCENARIO_THEME', 'PARTICIPANTS'],
             'defaults' => ['DURATION' => '4 hours', 'TEAMS' => '6', 'DIFFICULTY' => 'Hard', 'FORMAT' => 'Hybrid'],
             'rules' => [
+                // A complete exercise pack of 12,000–20,000 words, in parts.
                 'min_words' => 12000, 'max_words' => 20000, 'min_tables' => 4,
                 'must_contain' => ['inject', 'role card', 'scoring', '[SIMULATED]'],
             ],

@@ -1,0 +1,602 @@
+[
+  {
+    "number": 1,
+    "title": "Hormuz Bypass Capacity: Can Pipelines Replace the Strait?",
+    "tagline": "Measuring what the world can actually reroute.",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 2,
+    "title": "The Gulf Air-Defense Gap: Lessons from the Strikes on Qatar and the UAE",
+    "tagline": "What interceptors, radars and alliances failed to cover.",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 3,
+    "title": "Iran’s Leadership Transition and Decision-Making",
+    "tagline": "Who decides on war and peace in Tehran?",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 4,
+    "title": "Gulf Sovereign Funds Under Fire",
+    "tagline": "When home risk rises, where does the money go?",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 5,
+    "title": "Insuring the Strait: War-Risk Premiums and Shipping Economics",
+    "tagline": "The hidden tax on every barrel.",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 6,
+    "title": "The Houthi Factor: Red Sea Disruption as a Standing Capability",
+    "tagline": "A rebel force with a global veto.",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 7,
+    "title": "Hezbollah, Lebanon and the Ceasefire Question",
+    "tagline": "Fragile truces on Israel’s northern front.",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 8,
+    "title": "Iraq’s Squeeze: Exports, Militias and the Basra Port",
+    "tagline": "A fragile exporter between Washington and Tehran.",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 9,
+    "title": "Mediators and Back Channels: How US-Iran Talks Actually Work",
+    "tagline": "Indirect diplomacy and its failure modes.",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 10,
+    "title": "Israel’s Regional Position After the Iran War",
+    "tagline": "Military gains and diplomatic constraints.",
+    "category": "Gulf, Iran War and Middle East Security"
+  },
+  {
+    "number": 11,
+    "title": "The January 10 Deadline: Anatomy of the US-China Truce",
+    "tagline": "What expires, what renews, and what each side wants.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 12,
+    "title": "Taiwan Quarantine Scenarios: Economic Impact Modeling",
+    "tagline": "What a partial blockade costs the world.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 13,
+    "title": "Rare-Earth Licensing as an Instrument of Statecraft",
+    "tagline": "The permit as a weapon.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 14,
+    "title": "China’s Energy Resilience Under Hormuz Stress",
+    "tagline": "Stockpiles, pipelines and Russian barrels.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 15,
+    "title": "The South China Sea: Gray-Zone Escalation Dynamics",
+    "tagline": "Coast guards, militia boats and the threshold of war.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 16,
+    "title": "Japan’s Defense Transformation",
+    "tagline": "From pacifism to power.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 17,
+    "title": "South Korea Between Washington and Beijing",
+    "tagline": "Alliance dependence and economic exposure.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 18,
+    "title": "AUKUS at Midpoint: Delivery, Politics and Credibility",
+    "tagline": "Submarines as strategic signaling.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 19,
+    "title": "Southeast Asia’s Hedging Playbook",
+    "tagline": "How ASEAN states extract value from rivalry.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 20,
+    "title": "The India-China Border and Economic Détente",
+    "tagline": "Managed friction on the world’s highest frontier.",
+    "category": "US-China Rivalry and the Indo-Pacific"
+  },
+  {
+    "number": 21,
+    "title": "Ukraine Settlement Models: Freeze, Armistice, Treaty",
+    "tagline": "Comparing endgames and their enforcement.",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 22,
+    "title": "Post-War Security Guarantees: A Comparative Design Study",
+    "tagline": "What would deter Russia a second time?",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 23,
+    "title": "Russia’s War Economy: Sustainability and Breaking Points",
+    "tagline": "How long can the model run?",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 24,
+    "title": "Europe’s Defense-Industrial Scale-Up",
+    "tagline": "Orders, factories and the capacity gap.",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 25,
+    "title": "Frozen Russian Assets: Legal and Financial Options",
+    "tagline": "Seizure, collateral or settlement?",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 26,
+    "title": "The Eastern Flank: Drone Incursions and Escalation Risk",
+    "tagline": "When airspace violations become routine.",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 27,
+    "title": "Greenland, the Arctic and Alliance Cohesion",
+    "tagline": "A territorial dispute inside NATO.",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 28,
+    "title": "European Strategic Autonomy: What Is Achievable by 2030?",
+    "tagline": "Ambition versus capability.",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 29,
+    "title": "Germany’s Rearmament: Capacity, Politics and Pace",
+    "tagline": "Europe’s largest economy changes course.",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 30,
+    "title": "The Black Sea After the War",
+    "tagline": "Grain, ports and the naval balance.",
+    "category": "Russia, Ukraine and Europe’s Security"
+  },
+  {
+    "number": 31,
+    "title": "Global Strategic Reserves: A Stress Test",
+    "tagline": "How many weeks of disruption can the world absorb?",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 32,
+    "title": "LNG Market Restructuring After Hormuz",
+    "tagline": "Qatar’s exposure and the buyers’ scramble.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 33,
+    "title": "Oil at $100: Demand Destruction and Policy Response",
+    "tagline": "Price as a geopolitical variable.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 34,
+    "title": "The Cape Route Economy: The Cost of Red Sea Avoidance",
+    "tagline": "What the long way round does to trade.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 35,
+    "title": "Subsea Infrastructure Vulnerability Assessment",
+    "tagline": "Mapping cables, pipelines and sabotage risk.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 36,
+    "title": "Shadow Fleet Enforcement: What Works",
+    "tagline": "From sanctions designation to seizure.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 37,
+    "title": "Nuclear Power Expansion: Fuel Supply and Strategic Dependence",
+    "tagline": "Uranium, enrichment and the Russia problem.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 38,
+    "title": "The Northern Sea Route: Commercial Reality Versus Strategic Hype",
+    "tagline": "Is the Arctic shortcut real?",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 39,
+    "title": "Electricity Grids as Targets: Resilience Benchmarks",
+    "tagline": "How exposed are national power systems?",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 40,
+    "title": "The Importers’ Playbook: Japan, Korea, India and Europe Compared",
+    "tagline": "Four strategies for one vulnerability.",
+    "category": "Energy and Maritime Chokepoints"
+  },
+  {
+    "number": 41,
+    "title": "Public Debt Sustainability: Ten Advanced Economies Compared",
+    "tagline": "Who has room and who does not.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 42,
+    "title": "Sovereign Yield Spikes: Japan, Germany and the US",
+    "tagline": "Three bond markets, one repricing.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 43,
+    "title": "Central Bank Gold Accumulation: Motives and Market Impact",
+    "tagline": "Reserve diversification in practice.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 44,
+    "title": "Reserve Currency Diversification: Evidence and Limits",
+    "tagline": "Measuring de-dollarization without the hype.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 45,
+    "title": "Sanctions Effectiveness: A Ten-Case Review",
+    "tagline": "When coercion works and when it backfires.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 46,
+    "title": "Sovereign Wealth Funds and the Pricing of Geopolitical Risk",
+    "tagline": "How the largest allocators adjust.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 47,
+    "title": "Emerging-Market Debt Under an Energy Shock",
+    "tagline": "Who defaults next, and why.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 48,
+    "title": "AI Capital Spending and Systemic Risk",
+    "tagline": "Mapping exposure to a handful of firms.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 49,
+    "title": "Tariff Pass-Through and Inflation: What the Evidence Shows",
+    "tagline": "Who pays for trade barriers.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 50,
+    "title": "Capital Controls and Financial Fragmentation",
+    "tagline": "The slow splitting of global finance.",
+    "category": "Global Finance, Debt and Sovereign Capital"
+  },
+  {
+    "number": 51,
+    "title": "Sovereign AI Strategies: A Comparative Study of Ten States",
+    "tagline": "Compute, talent and the national stack.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 52,
+    "title": "Export Controls on AI Chips: An Impact Assessment",
+    "tagline": "Slowing a rival or accelerating substitution?",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 53,
+    "title": "The Semiconductor Supply Chain Beyond Taiwan",
+    "tagline": "Mapping the single points of failure.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 54,
+    "title": "AI in Military Decision-Making: Compressed Timelines",
+    "tagline": "Faster is not always safer.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 55,
+    "title": "Cyber Operations Against Critical Infrastructure: A Case Review",
+    "tagline": "From Ukraine to the Gulf.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 56,
+    "title": "Space Resilience: Satellite Dependence in Modern Warfare",
+    "tagline": "Orbit as a strategic vulnerability.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 57,
+    "title": "Synthetic Media and Election Integrity",
+    "tagline": "Detect, deter and recover.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 58,
+    "title": "Quantum Readiness for Governments and Financial Institutions",
+    "tagline": "A migration plan for the encryption cliff.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 59,
+    "title": "Data Centers and Energy Security",
+    "tagline": "AI’s appetite meets the grid.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 60,
+    "title": "Autonomous Systems and the Law of Armed Conflict",
+    "tagline": "Accountability when machines decide.",
+    "category": "Technology, AI, Cyber and Space"
+  },
+  {
+    "number": 61,
+    "title": "Rare-Earth Supply Chain Mapping: From Mine to Magnet",
+    "tagline": "Where the real chokepoints sit.",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 62,
+    "title": "Gallium, Germanium and Antimony: Substitution Prospects",
+    "tagline": "Can the small metals be replaced?",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 63,
+    "title": "Cobalt and Lithium Governance in the Congo and South America",
+    "tagline": "Resource nationalism in practice.",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 64,
+    "title": "Deep-Sea Mining: Legal Frameworks and Strategic Claims",
+    "tagline": "The race for the seabed.",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 65,
+    "title": "The Copper Supply Gap and the Electrification Timeline",
+    "tagline": "A shortage with a date.",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 66,
+    "title": "Defense Industrial Capacity: Munitions Production Benchmarks",
+    "tagline": "How fast can democracies produce?",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 67,
+    "title": "Pharmaceutical Supply Concentration: Risk Mapping",
+    "tagline": "Where the next medicine shortage begins.",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 68,
+    "title": "Fertilizer Markets and Food Security",
+    "tagline": "Nitrogen, potash and geopolitics.",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 69,
+    "title": "Friend-Shoring: A Cost-Benefit Analysis",
+    "tagline": "What resilience actually costs.",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 70,
+    "title": "The Industrial Policy Race: Subsidy Regimes Compared",
+    "tagline": "The return of the state in the economy.",
+    "category": "Critical Minerals and Industrial Strategy"
+  },
+  {
+    "number": 71,
+    "title": "COP31 Outcomes: A Delivery Gap Assessment",
+    "tagline": "What was pledged versus what is financed.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 72,
+    "title": "Climate-Conflict Linkages: Evidence from the Sahel and the Horn",
+    "tagline": "Where heat becomes violence.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 73,
+    "title": "Transboundary Water Governance: Nile, Indus, Mekong",
+    "tagline": "Treaties under strain.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 74,
+    "title": "Climate Migration Projections and Border Policy",
+    "tagline": "Planning for movement at scale.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 75,
+    "title": "Climate Finance Flows to the Global South",
+    "tagline": "Promises, grants and loans compared.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 76,
+    "title": "Carbon Border Adjustment: A Trade Impact Analysis",
+    "tagline": "Who gains and who is shut out.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 77,
+    "title": "Global Food Price Shocks: Energy Transmission Channels",
+    "tagline": "How fuel becomes bread.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 78,
+    "title": "The Insurance Retreat from Climate Risk",
+    "tagline": "Where risk becomes uninsurable.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 79,
+    "title": "Biodiversity Loss and Corporate Exposure",
+    "tagline": "Nature risk on the balance sheet.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 80,
+    "title": "Geoengineering Governance Options",
+    "tagline": "Rules before experiments.",
+    "category": "Climate, Food, Water and Environment"
+  },
+  {
+    "number": 81,
+    "title": "Sudan: War Economy, Gold and External Patrons",
+    "tagline": "Who funds and profits from collapse.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 82,
+    "title": "The Sahel Security Vacuum: Contractors, Coups and Minerals",
+    "tagline": "A new political economy of insecurity.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 83,
+    "title": "Venezuela’s Transition: Oil Sector Recovery Scenarios",
+    "tagline": "What reopening really requires.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 84,
+    "title": "India-Pakistan Escalation Dynamics",
+    "tagline": "How a crisis could cross the nuclear line.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 85,
+    "title": "North Korea’s Strategic Calculus and Russian Ties",
+    "tagline": "A nuclear state with new options.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 86,
+    "title": "Turkey’s Strategic Autonomy in NATO and the Gulf",
+    "tagline": "Balancing alliances and ambitions.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 87,
+    "title": "Iraq and Syria Reconstruction: Capital Needs and Risks",
+    "tagline": "The price of rebuilding.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 88,
+    "title": "Haiti’s Collapse: Security Models and Regional Responsibility",
+    "tagline": "Options for a failed state.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 89,
+    "title": "Central Asia Connectivity: Corridors, Russia and China",
+    "tagline": "Roads, rails and rival influence.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 90,
+    "title": "Horn of Africa Ports and Red Sea Access Politics",
+    "tagline": "Coastlines as strategic prizes.",
+    "category": "Regional Flashpoints and Fragile States"
+  },
+  {
+    "number": 91,
+    "title": "Political Risk Frameworks for Boards and CEOs",
+    "tagline": "A decision-useful approach to geopolitical exposure.",
+    "category": "Governance, Institutions and Corporate Strategy"
+  },
+  {
+    "number": 92,
+    "title": "Scenario Planning for 2027: Five Discontinuities",
+    "tagline": "Preparing for what the models miss.",
+    "category": "Governance, Institutions and Corporate Strategy"
+  },
+  {
+    "number": 93,
+    "title": "NATO Burden-Sharing: Spending Targets Versus Capability",
+    "tagline": "Counting dollars versus counting brigades.",
+    "category": "Governance, Institutions and Corporate Strategy"
+  },
+  {
+    "number": 94,
+    "title": "BRICS Expansion: An Institutional Capacity Assessment",
+    "tagline": "Membership without machinery.",
+    "category": "Governance, Institutions and Corporate Strategy"
+  },
+  {
+    "number": 95,
+    "title": "UN Security Council Reform Proposals Compared",
+    "tagline": "Easy to propose, hard to enact.",
+    "category": "Governance, Institutions and Corporate Strategy"
+  },
+  {
+    "number": 96,
+    "title": "Humanitarian Access in Conflict Zones: Operating Models for NGOs",
+    "tagline": "Delivering aid when borders close.",
+    "category": "Governance, Institutions and Corporate Strategy"
+  },
+  {
+    "number": 97,
+    "title": "Democratic Resilience Indicators",
+    "tagline": "Early warning signs of backsliding.",
+    "category": "Governance, Institutions and Corporate Strategy"
+  },
+  {
+    "number": 98,
+    "title": "Organized Crime and State Capture: A Global Typology",
+    "tagline": "When cartels become political actors.",
+    "category": "Governance, Institutions and Corporate Strategy"
+  },
+  {
+    "number": 99,
+    "title": "Succession Risks in Aging Authoritarian Systems",
+    "tagline": "Who follows the strongman?",
+    "category": "Governance, Institutions and Corporate Strategy"
+  },
+  {
+    "number": 100,
+    "title": "A New Security Architecture for a Fractured World: A Framework Paper",
+    "tagline": "The founding paper of the series.",
+    "category": "Governance, Institutions and Corporate Strategy"
+  }
+]
