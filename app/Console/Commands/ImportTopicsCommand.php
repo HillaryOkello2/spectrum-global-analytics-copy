@@ -44,6 +44,7 @@ class ImportTopicsCommand extends Command
 
         $rows = [];
         $imported = 0;
+        $activated = 0;
 
         foreach ($codes as $code) {
             $component = Component::where('code', $code)->first();
@@ -62,10 +63,11 @@ class ImportTopicsCommand extends Command
                 continue;
             }
 
-            [$created, $skipped] = $this->importList($component, $topics);
+            [$created, $skipped, $madeLive] = $this->importList($component, $topics);
 
             $imported += $created;
-            $rows[] = [$code, $component->name, count($topics), $created, $skipped];
+            $activated += $madeLive;
+            $rows[] = [$code, $component->name, count($topics), $created, $skipped, $madeLive];
         }
 
         if ($rows === []) {
@@ -74,7 +76,7 @@ class ImportTopicsCommand extends Command
             return self::FAILURE;
         }
 
-        $this->table(['Code', 'Product', 'In list', 'Imported', 'Already there'], $rows);
+        $this->table(['Code', 'Product', 'In list', 'Imported', 'Already there', 'Made live'], $rows);
 
         if ($this->option('dry-run')) {
             $this->components->info('Dry run — nothing was written.');
@@ -88,9 +90,11 @@ class ImportTopicsCommand extends Command
             $this->line('  They are inactive, so the scheduler will not start any of them.');
             $this->line('  Activate when a product type has been signed off:');
             $this->line('    php artisan topics:import '.($codes[0] ?? 'ES').' --only=12 --activate');
+        } elseif ($activated > 0) {
+            $this->components->warn("{$activated} topic(s) are now live. The scheduler will start them,");
+            $this->line('  oldest first, within the limits in config/longform.php.');
         } else {
-            $this->components->warn('These are live. The scheduler will start them, oldest first,');
-            $this->line('  within the limits in config/longform.php.');
+            $this->components->info('Nothing to activate — every topic in this list was already live.');
         }
 
         return self::SUCCESS;
@@ -98,12 +102,13 @@ class ImportTopicsCommand extends Command
 
     /**
      * @param  array<int, array<string, mixed>>  $topics
-     * @return array{0: int, 1: int}
+     * @return array{0: int, 1: int, 2: int}
      */
     private function importList(Component $component, array $topics): array
     {
         $created = 0;
         $skipped = 0;
+        $activated = 0;
         $only = $this->option('only') !== null ? (int) $this->option('only') : null;
         $limit = $this->option('limit') !== null ? (int) $this->option('limit') : null;
 
@@ -125,8 +130,21 @@ class ImportTopicsCommand extends Command
             // Loosely, as the client's note asks: the same topic retyped with
             // different quotes or spacing is the same topic, and importing it
             // twice would write the document twice.
-            if ($this->alreadyFiled($component, $title)) {
+            $existing = $this->filed($component, $title);
+
+            if ($existing !== null) {
                 $skipped++;
+
+                // A topic filed by an earlier run is the usual way this
+                // command is used a second time, and --activate meant
+                // nothing to it: the row was skipped whole, so the list the
+                // client had just signed off stayed inactive and the
+                // scheduler started none of it. Activating here is what the
+                // flag says it does.
+                if ($this->option('activate') && ! $existing->is_active) {
+                    $this->option('dry-run') || $existing->update(['is_active' => true]);
+                    $activated++;
+                }
 
                 continue;
             }
@@ -145,9 +163,13 @@ class ImportTopicsCommand extends Command
             }
 
             $created++;
+
+            if ($this->option('activate')) {
+                $activated++;
+            }
         }
 
-        return [$created, $skipped];
+        return [$created, $skipped, $activated];
     }
 
     /**
@@ -174,13 +196,13 @@ class ImportTopicsCommand extends Command
         return $variables;
     }
 
-    private function alreadyFiled(Component $component, string $title): bool
+    private function filed(Component $component, string $title): ?Topic
     {
         $needle = $this->normalise($title);
 
         return $component->topics()
-            ->pluck('title')
-            ->contains(fn (string $existing) => $this->normalise($existing) === $needle);
+            ->get()
+            ->first(fn (Topic $existing) => $this->normalise($existing->title) === $needle);
     }
 
     private function normalise(string $title): string
