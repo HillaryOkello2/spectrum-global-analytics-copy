@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Enums\TaskStatus;
 use App\Models\Topic;
+use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -39,6 +40,7 @@ class ReopenTopicsCommand extends Command
         {component? : One component code, e.g. ES; all long-form products when omitted}
         {--limit= : Reopen at most N topics}
         {--include-qa-failed : Also reopen topics held at qa_failed, discarding the document}
+        {--stalled= : Also discard running attempts untouched for this many minutes}
         {--dry-run : List what would be reopened and change nothing}';
 
     protected $description = 'Discard failed attempts so the scheduler writes those topics again';
@@ -135,6 +137,17 @@ class ReopenTopicsCommand extends Command
     }
 
     /**
+     * The moment before which a running attempt is taken to be abandoned,
+     * or null when --stalled was not given.
+     */
+    private function stalledBefore(): ?CarbonImmutable
+    {
+        return $this->option('stalled') !== null
+            ? CarbonImmutable::now()->subMinutes((int) $this->option('stalled'))
+            : null;
+    }
+
+    /**
      * @param  array<int, TaskStatus>  $discardable
      * @return Collection<int, Topic>
      */
@@ -149,10 +162,23 @@ class ReopenTopicsCommand extends Command
                 : $query->longForm())
             ->whereHas('generationTasks')
             // Nothing a worker might be inside, and nothing a human has seen.
-            ->whereDoesntHave('generationTasks', fn ($query) => $query->whereNotIn(
-                'status',
-                collect($discardable)->map(fn (TaskStatus $status) => $status->value)->all(),
-            ))
+            ->whereDoesntHave('generationTasks', function ($query) use ($discardable): void {
+                $query->whereNotIn(
+                    'status',
+                    collect($discardable)->map(fn (TaskStatus $status) => $status->value)->all(),
+                );
+
+                // A `generating` or `qa_running` row usually means a worker is
+                // inside it. After a crash, a cleared queue or a deploy it
+                // means nobody is — and the row then blocks its topic for ever
+                // while looking exactly like work in progress. The cutoff is
+                // how long you are willing to believe a worker is still there.
+                if (($cutoff = $this->stalledBefore()) !== null) {
+                    $query->where(fn ($query) => $query
+                        ->whereNotIn('status', collect(self::LIVE)->map(fn (TaskStatus $s) => $s->value)->all())
+                        ->orWhere('updated_at', '>=', $cutoff));
+                }
+            })
             ->orderBy('id')
             ->when($this->option('limit'), fn ($query, $limit) => $query->limit((int) $limit))
             ->get();
