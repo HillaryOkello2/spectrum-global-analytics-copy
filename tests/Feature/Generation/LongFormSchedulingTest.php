@@ -234,3 +234,57 @@ it('still holds the queue against a budget the API route really spends', functio
 
     expect($waiting->refresh()->generationTasks()->count())->toBe(0);
 });
+
+/**
+ * The pace. One document at a time is not a limit on anything over a week,
+ * and on the subscription transport the money guard is skipped, so this is
+ * the only thing deciding how fast a six-hundred-topic list is worked
+ * through.
+ */
+it('stops once the day has had its documents', function (): void {
+    config(['longform.max_starts_per_day' => 2, 'longform.max_concurrent' => 10]);
+
+    GenerationTask::factory()->count(2)
+        ->for(Topic::factory()->for(Component::factory()->longForm(Workflow::Single)))
+        ->create(['queued_at' => now(), 'status' => TaskStatus::Published]);
+
+    $waiting = Topic::factory()->for(Component::factory()->longForm(Workflow::Single))->create([
+        'last_generated_at' => null,
+    ]);
+
+    (new DispatchDueTopicsJob(longFormOnly: true))->handle(app(GenerationPipeline::class));
+
+    expect($waiting->refresh()->generationTasks()->count())->toBe(0);
+});
+
+it('counts only today against the pace', function (): void {
+    config(['longform.max_starts_per_day' => 2, 'longform.max_concurrent' => 10]);
+
+    GenerationTask::factory()->count(5)
+        ->for(Topic::factory()->for(Component::factory()->longForm(Workflow::Single)))
+        ->create(['queued_at' => now()->subDays(2), 'status' => TaskStatus::Published]);
+
+    $waiting = Topic::factory()->for(Component::factory()->longForm(Workflow::Single))->create([
+        'last_generated_at' => null,
+    ]);
+
+    (new DispatchDueTopicsJob(longFormOnly: true))->handle(app(GenerationPipeline::class));
+
+    expect($waiting->refresh()->generationTasks()->count())->toBe(1);
+});
+
+it('treats zero as no limit', function (): void {
+    config(['longform.max_starts_per_day' => 0, 'longform.max_concurrent' => 10]);
+
+    GenerationTask::factory()->count(20)
+        ->for(Topic::factory()->for(Component::factory()->longForm(Workflow::Single)))
+        ->create(['queued_at' => now(), 'status' => TaskStatus::Published]);
+
+    $waiting = Topic::factory()->for(Component::factory()->longForm(Workflow::Single))->create([
+        'last_generated_at' => null,
+    ]);
+
+    (new DispatchDueTopicsJob(longFormOnly: true))->handle(app(GenerationPipeline::class));
+
+    expect($waiting->refresh()->generationTasks()->count())->toBe(1);
+});

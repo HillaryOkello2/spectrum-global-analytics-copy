@@ -168,6 +168,16 @@ class DispatchDueTopicsJob implements ShouldQueue
             (int) config('longform.max_starts_per_run'),
         );
 
+        // The pace, counted since midnight. Without it the only limits are
+        // one document at a time and the provider's own allowance, which
+        // together still work through a six-hundred-topic list faster than
+        // anyone can read the output.
+        $perDay = (int) config('longform.max_starts_per_day');
+
+        if ($perDay > 0) {
+            $capacity = min($capacity, $perDay - $this->startedToday());
+        }
+
         if ($capacity < 1) {
             return 0;
         }
@@ -221,6 +231,17 @@ class DispatchDueTopicsJob implements ShouldQueue
      * to act before the next document starts rather than after the day's
      * logs are summed.
      */
+    /**
+     * Long-form documents started since midnight, however they finished.
+     */
+    private function startedToday(): int
+    {
+        return GenerationTask::query()
+            ->whereDate('queued_at', today())
+            ->whereHas('topic.component', fn ($query) => $query->longForm())
+            ->count();
+    }
+
     private function spentToday(): float
     {
         return (float) GenerationTask::query()

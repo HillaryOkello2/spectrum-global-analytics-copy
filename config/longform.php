@@ -70,6 +70,26 @@ return [
     'max_starts_per_run' => (int) env('LONGFORM_MAX_STARTS_PER_RUN', 3),
 
     /*
+    |--------------------------------------------------------------------------
+    | Documents a day
+    |--------------------------------------------------------------------------
+    |
+    | The pace. `max_concurrent` says how many may be written at once, which
+    | on its own is not a limit on anything: one at a time, around the clock,
+    | is still thirty-odd documents a week, and on the subscription transport
+    | the daily spend guard is skipped because no money is spent.
+    |
+    | This is the guard that remains. Counted as documents started since
+    | midnight, so a list of six hundred is worked through at a pace somebody
+    | chose rather than as fast as the allowance permits.
+    |
+    | 0 means no limit.
+    |
+    */
+
+    'max_starts_per_day' => (int) env('LONGFORM_MAX_STARTS_PER_DAY', 3),
+
+    /*
     | How many long-form tasks may be unfinished at once. A book holds a queue
     | worker for roughly a hundred minutes; several at once starve the Daily
     | Brief and multiply the cost of a bad prompt before anyone can read the
