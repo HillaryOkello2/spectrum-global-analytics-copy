@@ -11,15 +11,23 @@ use Illuminate\Support\Facades\Schedule;
 //
 // Two of them, because one worker serving both would let a 56-page research
 // paper hold a payment receipt for ten minutes.
+// The overlap lock carries an expiry for a reason. Laravel's default is 24
+// hours: kill a worker mid-job — a deploy, a `queue:restart`, an OOM — and
+// the lock it was holding is never released, so cron starts a worker every
+// minute, finds the mutex, and skips, in silence, until tomorrow. Everything
+// queued simply stops, with nothing anywhere saying why. The expiry is how
+// long the queue stays shut after a worker dies.
 Schedule::command(
     'queue:work --queue='.config('queue.worker_queues.default').' --stop-when-empty --max-time=50 --tries=3'
-)->everyMinute()->withoutOverlapping()->name('worker-default');
+)->everyMinute()->withoutOverlapping(5)->name('worker-default');
 
 Schedule::command(
     'queue:work --queue='.config('queue.worker_queues.generation')
         .' --stop-when-empty --max-time=300 --memory=256'
         .' --timeout='.((int) config('llm.timeout') + 120)
-)->everyMinute()->withoutOverlapping()->name('worker-generation');
+    // Above the worker's own --max-time, so a healthy run is never cut off
+    // by its own lock expiring, and a dead one frees the queue in minutes.
+)->everyMinute()->withoutOverlapping(10)->name('worker-generation');
 
 // Generation scheduler tick (§16.2): one daily run evaluates Daily/Weekly/
 // Monthly/Quarterly due-ness per Topic; the job fans out to the llm queue.
@@ -33,14 +41,14 @@ Schedule::job(new DispatchDueTopicsJob)->dailyAt('00:05');
 // hour after a document finishes, the next one starts, with nobody present.
 Schedule::job(new DispatchDueTopicsJob(longFormOnly: true))
     ->everyFifteenMinutes()
-    ->withoutOverlapping()
+    ->withoutOverlapping(30)
     ->name('longform-start');
 
 // A long-form document is ten to forty model calls over hours. A worker
 // killed mid-stage leaves a row that looks exactly like work in progress, so
 // nothing else notices; without this a book sits 80% written, and paid for,
 // for ever. Finished stages are never re-run.
-Schedule::command('longform:resume')->everyTenMinutes()->withoutOverlapping();
+Schedule::command('longform:resume')->everyTenMinutes()->withoutOverlapping(30);
 
 // Monthly billing terms: lapse overdue subscriptions (confirmed monthly billing).
 Schedule::command('subscriptions:expire')->dailyAt('00:30');
