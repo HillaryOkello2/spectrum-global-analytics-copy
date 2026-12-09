@@ -90,3 +90,35 @@ it('leaves a clean document alone', function (): void {
 
     expect(formatter()->format($markdown))->toBe($markdown);
 });
+
+/**
+ * A book cites sources in the language they were published in, and those
+ * URLs carry Arabic, Chinese and Cyrillic characters. Cutting one at a byte
+ * offset splits a character, and MySQL then rejects the whole insert —
+ * "Incorrect string value" — so a hundred thousand words are lost at the
+ * final stage over one broken URL.
+ */
+it('shortens a long URL without splitting a character', function (): void {
+    $url = 'https://example.org/'.str_repeat('سياسة', 40);
+
+    $flattened = app(DocumentFormatter::class)->flattenLinks("[source]({$url})");
+
+    expect(mb_check_encoding($flattened, 'UTF-8'))->toBeTrue();
+});
+
+it('drops a broken character rather than losing the document', function (): void {
+    // A two-byte character cut in half, exactly as the failing insert had it.
+    $broken = "The finding holds.\n\n\xD9\n\nسياسة الطاقة";
+
+    $text = app(DocumentFormatter::class)->storable($broken);
+
+    expect(mb_check_encoding($text, 'UTF-8'))->toBeTrue()
+        ->and($text)->toContain('The finding holds.')
+        ->and($text)->toContain('سياسة الطاقة');
+});
+
+it('leaves text that is already valid exactly as it was', function (): void {
+    $text = "# Chapter 7\n\nسياسة الطاقة في الخليج — 政策 — политика.";
+
+    expect(app(DocumentFormatter::class)->storable($text))->toBe($text);
+});

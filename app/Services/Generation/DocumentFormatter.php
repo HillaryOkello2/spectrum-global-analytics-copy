@@ -71,9 +71,10 @@ class DocumentFormatter
         }
 
         return [
+            // All three are stored, so all three have to be storable.
             'body' => $this->format($markdown),
-            'abstract' => $abstract,
-            'auditReport' => $auditReport,
+            'abstract' => $abstract === null ? null : $this->storable($abstract),
+            'auditReport' => $auditReport === null ? null : $this->storable($auditReport),
         ];
     }
 
@@ -84,7 +85,25 @@ class DocumentFormatter
         $text = $this->removeMatterHeadings($text);
         $text = $this->flattenLinks($text);
 
-        return trim($this->collapseBlankLines($text));
+        return $this->storable(trim($this->collapseBlankLines($text)));
+    }
+
+    /**
+     * Text the database will accept.
+     *
+     * One broken byte sequence anywhere in a hundred thousand words makes
+     * the entire insert fail, so the document is lost at the last step
+     * rather than the bad character being dropped. Where the break came
+     * from matters less than that it never reaches the insert: a model can
+     * emit a truncated character mid-stream just as a careless substr can
+     * make one.
+     *
+     * Dropping the broken bytes is deliberate: the alternative is losing
+     * the document.
+     */
+    public function storable(string $text): string
+    {
+        return mb_convert_encoding($text, 'UTF-8', 'UTF-8');
     }
 
     /**
@@ -183,11 +202,20 @@ class DocumentFormatter
         ));
     }
 
+    /**
+     * Counted in characters, not bytes.
+     *
+     * A source cited in Arabic, Chinese or Russian can carry those
+     * characters in the URL itself, and cutting at a byte offset splits one
+     * in half. MySQL then rejects the whole document — not the URL, the
+     * document — with "Incorrect string value", at the last stage of a book
+     * that took two days to write.
+     */
     private function shorten(string $url): string
     {
-        return strlen($url) <= self::MAX_VISIBLE_URL
+        return mb_strlen($url) <= self::MAX_VISIBLE_URL
             ? $url
-            : substr($url, 0, self::MAX_VISIBLE_URL - 1).'…';
+            : mb_substr($url, 0, self::MAX_VISIBLE_URL - 1).'…';
     }
 
     private function collapseBlankLines(string $markdown): string
