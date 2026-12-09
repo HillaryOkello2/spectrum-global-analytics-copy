@@ -88,11 +88,14 @@ class ClaudeCodeTransport implements MessagesTransport
         $config = config('llm.longform');
 
         $process = new Process(
-            $this->command($messages, $system, $config),
+            $this->command($system, $config),
             // A directory of its own. The CLI reads the directory it runs in
             // for context, and this one is empty on purpose.
             cwd: $this->workspace(),
             env: $this->environment(),
+            // The prompt goes in on stdin. See command() for why it cannot
+            // travel as an argument.
+            input: $this->transcript($messages),
             timeout: (int) $config['timeout'],
         );
 
@@ -112,12 +115,13 @@ class ClaudeCodeTransport implements MessagesTransport
     }
 
     /**
-     * @param  array<int, array{role: string, content: mixed}>  $messages
+     * The command, without the prompt — that arrives on stdin.
+     *
      * @param  array<int, array<string, mixed>>  $system
      * @param  array<string, mixed>  $config
      * @return array<int, string>
      */
-    private function command(array $messages, array $system, array $config): array
+    public function command(array $system, array $config): array
     {
         $command = [
             config('llm.longform.cli', 'claude'),
@@ -147,15 +151,16 @@ class ClaudeCodeTransport implements MessagesTransport
             $command[] = $this->flatten($system);
         }
 
-        // `--tools` takes a list, so without this separator it swallows the
-        // prompt as another tool name and the CLI refuses the call.
-        $command[] = '--';
-
-        // The CLI takes one prompt, not a conversation. A resumed turn is
-        // therefore rendered as a transcript — which is also how a part is
-        // rebuilt after a crash, so the two paths agree.
-        $command[] = $this->transcript($messages);
-
+        // The prompt is deliberately not here. Linux caps a single argv
+        // entry at 128 KiB (MAX_ARG_STRLEN), and a book's seventh chapter
+        // carries the blueprint, the ledgers and the continuity notes well
+        // past that: execve returns E2BIG and the process never starts, as
+        // a failure to *launch* rather than anything the model said. macOS
+        // has no per-argument cap, so this passes every local test and
+        // fails on the server, at whichever chapter first grows too large.
+        //
+        // `--print` with nothing positional reads the prompt from stdin,
+        // which has no such limit.
         return $command;
     }
 
